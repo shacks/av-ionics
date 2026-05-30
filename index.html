@@ -1,355 +1,493 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-CA">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>AV-ionics.ca - Aerospace Engineering & Certification</title>
-  
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
-  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Primary SEO -->
+  <title>Aircraft Certification &amp; STC Consultants Canada | AV-ionics</title>
+  <meta name="description" content="Canadian aircraft certification consultancy for STCs, RDAs &amp; PDAs under TCCA, FAA &amp; EASA. Avionics, EWIS, structures &amp; flight test — led by former Transport Canada certification managers." />
+  <meta name="keywords" content="STC certification Canada, aircraft certification consultant Canada, TCCA design approval, Supplemental Type Certificate, Repair Design Approval, RDA, PDA, EWIS analysis, avionics certification, Design Approval Organization, FAA EASA TCCA, flight test support" />
+  <meta name="author" content="AV-ionics" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://av-ionics.ca/" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+
+  <!-- Open Graph / LinkedIn -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="AV-ionics" />
+  <meta property="og:title" content="Aircraft Certification &amp; STC Consultants Canada | AV-ionics" />
+  <meta property="og:description" content="STCs, RDAs &amp; PDAs under TCCA, FAA &amp; EASA — led by former Transport Canada certification managers. Avionics, EWIS, structures and flight test." />
+  <meta property="og:url" content="https://av-ionics.ca/" />
+  <meta property="og:locale" content="en_CA" />
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Aircraft Certification &amp; STC Consultants Canada | AV-ionics" />
+  <meta name="twitter:description" content="STCs, RDAs &amp; PDAs under TCCA, FAA &amp; EASA — led by former Transport Canada certification managers." />
+
+  <meta name="theme-color" content="#0a2c4e" />
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Structured data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "AV-ionics",
+    "description": "Aerospace engineering and certification consultancy: STCs, RDAs, PDAs, avionics/EWIS, structural integration and flight test support under TCCA, FAA and EASA.",
+    "url": "https://av-ionics.ca/",
+    "email": "shaz@av-ionics.ca",
+    "areaServed": ["CA", "US", "EU"],
+    "knowsAbout": [
+      "Supplemental Type Certificate",
+      "TCCA Design Approval",
+      "Repair Design Approval",
+      "Part Design Approval",
+      "EWIS Analysis",
+      "System Safety Assessment",
+      "Electrical Load Analysis",
+      "Structural Integration",
+      "Flight Test",
+      "FAR Part 23", "FAR Part 25", "FAR Part 27", "FAR Part 29", "FAR Part 31"
+    ],
+    "address": { "@type": "PostalAddress", "addressCountry": "CA" },
+    "hasOfferCatalog": {
+      "@type": "OfferCatalog",
+      "name": "Certification & Engineering Services",
+      "itemListElement": [
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Aircraft Modification & Certification (STC, RDA, PDA)" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Avionics & Electrical Systems (SSA, EWIS, ELA)" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Structural Integration" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Flight Test Support" } }
+      ]
+    }
+  }
+  </script>
+
   <style>
     :root {
-      --primary-color: #0a2c4e; /* Deep, professional blue */
-      --secondary-color: #f8f9fa; /* Light grey background */
-      --accent-color: #d4a017; /* Elegant gold accent */
-      --text-color: #333;
-      --light-text-color: #f8f9fa;
+      --navy: #0a2c4e;
+      --navy-deep: #061d34;
+      --gold: #d4a017;
+      --gold-dark: #b8860b;
+      --text: #2b2f36;
+      --muted: #6c757d;
+      --light: #f7f9fc;
     }
+
+    * { scroll-behavior: smooth; }
 
     body {
       font-family: 'Montserrat', sans-serif;
-      color: var(--text-color);
+      color: var(--text);
       line-height: 1.7;
+      overflow-x: hidden;
     }
 
-    h1, h2, h3, h4, h5, h6 {
-      font-weight: 600;
-      color: var(--primary-color);
-    }
+    h1, h2, h3, h4, h5, h6 { font-weight: 700; color: var(--navy); letter-spacing: -0.01em; }
 
-   .navbar {
-      transition: background-color 0.3s ease;
-    }
+    .text-gold { color: var(--gold) !important; }
+    .bg-navy { background-color: var(--navy) !important; }
 
-   .navbar-brand {
-      font-weight: 700;
-      font-size: 1.5rem;
+    /* ---------- Navbar ---------- */
+    .navbar {
+      background-color: rgba(6, 29, 52, 0.85);
+      backdrop-filter: saturate(180%) blur(12px);
+      -webkit-backdrop-filter: saturate(180%) blur(12px);
+      transition: padding 0.3s ease, background-color 0.3s ease;
+      padding-top: 0.75rem;
+      padding-bottom: 0.75rem;
     }
-
-   .nav-link {
-      font-weight: 400;
-      transition: color 0.3s ease;
+    .navbar.scrolled { padding-top: 0.35rem; padding-bottom: 0.35rem; box-shadow: 0 6px 24px rgba(0,0,0,0.25); }
+    .navbar-brand {
+      display: flex; align-items: center; padding: 0;
+      font-weight: 800; font-size: 1.35rem; letter-spacing: 0.02em;
+      color: #fff; text-transform: uppercase;
     }
-
-   .nav-link:hover {
-      color: var(--accent-color);
+    .navbar-brand:hover, .navbar-brand:focus { color: #fff; }
+    .navbar-brand .b-dash { color: var(--gold); margin: 0 1px; }
+    .navbar-brand .b-tld {
+      color: var(--gold); font-weight: 600; font-size: 0.72em;
+      text-transform: lowercase; margin-left: 2px;
     }
+    .nav-link { font-weight: 500; color: rgba(255,255,255,0.85) !important; transition: color 0.25s ease; }
+    .nav-link:hover, .nav-link:focus { color: var(--gold) !important; }
 
-   .hero {
-      background: var(--primary-color);
-      color: var(--light-text-color);
-      padding: 120px 0;
+    .btn-gold {
+      background-color: var(--gold); border: 2px solid var(--gold); color: #fff;
+      padding: 12px 30px; font-weight: 600; border-radius: 50px;
+      transition: all 0.25s ease;
+    }
+    .btn-gold:hover {
+      background-color: var(--gold-dark); border-color: var(--gold-dark); color: #fff;
+      transform: translateY(-2px); box-shadow: 0 10px 24px rgba(212,160,23,0.35);
+    }
+    .btn-outline-light-custom {
+      border: 2px solid rgba(255,255,255,0.6); color: #fff; background: transparent;
+      padding: 12px 30px; font-weight: 600; border-radius: 50px; transition: all 0.25s ease;
+    }
+    .btn-outline-light-custom:hover { background: #fff; color: var(--navy); transform: translateY(-2px); }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      position: relative;
+      background:
+        radial-gradient(1200px 500px at 80% -10%, rgba(212,160,23,0.18), transparent 60%),
+        radial-gradient(900px 500px at 0% 110%, rgba(40,110,180,0.25), transparent 60%),
+        linear-gradient(160deg, var(--navy-deep) 0%, var(--navy) 60%, #0d3a66 100%);
+      color: #fff;
+      padding: 170px 0 110px;
       text-align: center;
+      overflow: hidden;
     }
-
-   .hero h1 {
-      font-size: 3.5rem;
-      font-weight: 700;
-      margin-bottom: 20px;
-      color: var(--light-text-color);
+    .hero::after {
+      content: ""; position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+      background-size: 56px 56px;
+      mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, #000 30%, transparent 75%);
+      -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, #000 30%, transparent 75%);
+      pointer-events: none;
     }
-
-   .hero p {
-      font-size: 1.2rem;
-      font-weight: 300;
-      max-width: 700px;
-      margin: 0 auto 30px;
+    .hero .container { position: relative; z-index: 1; }
+    .hero .eyebrow {
+      display: inline-block; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.18em;
+      text-transform: uppercase; color: var(--gold);
+      border: 1px solid rgba(212,160,23,0.4); border-radius: 50px;
+      padding: 6px 16px; margin-bottom: 28px;
     }
-
-   .btn-primary-custom {
-        background-color: var(--accent-color);
-        border-color: var(--accent-color);
-        color: #fff;
-        padding: 12px 30px;
-        font-weight: 600;
-        border-radius: 50px;
-        transition: all 0.3s ease;
+    .hero h1 {
+      color: #fff; font-weight: 800; line-height: 1.1;
+      font-size: clamp(2.1rem, 5.2vw, 3.9rem); margin-bottom: 22px;
     }
-
-   .btn-primary-custom:hover {
-        background-color: #b8860b; /* Darker gold */
-        border-color: #b8860b;
-        transform: translateY(-2px);
-        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    .hero h1 .accent { color: var(--gold); }
+    .hero .lead {
+      font-size: clamp(1rem, 1.6vw, 1.2rem); font-weight: 300;
+      max-width: 720px; margin: 0 auto 36px; color: rgba(255,255,255,0.9);
     }
-
-    section {
-      padding: 80px 0;
+    .proof-bar {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;
+      max-width: 820px; margin: 48px auto 0;
     }
-
-   .section-title {
-      text-align: center;
-      margin-bottom: 60px;
+    .proof-bar span {
+      font-size: 0.82rem; font-weight: 500; color: rgba(255,255,255,0.9);
+      background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 50px; padding: 7px 16px;
     }
+    .proof-bar span i { color: var(--gold); margin-right: 6px; }
 
-   .section-title h2 {
-      font-size: 2.5rem;
-      margin-bottom: 15px;
+    /* ---------- Sections ---------- */
+    section { padding: 90px 0; }
+    .section-title { text-align: center; margin-bottom: 56px; }
+    .section-title .kicker {
+      display: block; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.16em;
+      text-transform: uppercase; color: var(--gold); margin-bottom: 12px;
     }
+    .section-title h2 { font-size: clamp(1.8rem, 3.5vw, 2.5rem); margin-bottom: 14px; }
+    .section-title p { max-width: 640px; margin: 0 auto; color: var(--muted); }
 
-   .section-title .lead {
-      max-width: 600px;
-      margin: 0 auto 60px;
-      color: #6c757d;
-    }
-
-   .service-card {
-      background: #fff;
-      border: none;
-      border-radius: 15px;
-      padding: 40px 30px;
-      text-align: center;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.07);
-      transition: all 0.3s ease-in-out;
-      height: 100%;
-    }
-
-   .service-card:hover {
-      transform: translateY(-10px);
-      box-shadow: 0 15px 40px rgba(0,0,0,0.1);
-    }
-
-   .service-card .icon {
-      font-size: 3rem;
-      color: var(--accent-color);
-      margin-bottom: 20px;
-    }
-
-   .service-card h5 {
-      font-size: 1.2rem;
-      font-weight: 600;
-      margin-bottom: 15px;
-    }
-
+    /* ---------- Advantage (lead differentiator) ---------- */
     #advantage {
-      background-color: var(--secondary-color);
+      background:
+        radial-gradient(900px 400px at 110% 0%, rgba(212,160,23,0.1), transparent 60%),
+        linear-gradient(160deg, var(--navy) 0%, var(--navy-deep) 100%);
+      color: #fff;
+    }
+    #advantage h2, #advantage .display-num { color: #fff; }
+    #advantage .kicker { color: var(--gold); }
+    .advantage-lead { font-size: clamp(1.3rem, 2.4vw, 1.7rem); font-weight: 600; line-height: 1.4; color: #fff; }
+    .advantage-lead .hl { color: var(--gold); }
+    .advantage-point { display: flex; gap: 16px; margin-top: 26px; }
+    .advantage-point .ico {
+      flex: 0 0 auto; width: 46px; height: 46px; border-radius: 12px;
+      background: rgba(212,160,23,0.15); color: var(--gold);
+      display: grid; place-items: center; font-size: 1.4rem;
+    }
+    .advantage-point h5 { color: #fff; margin-bottom: 4px; font-size: 1.05rem; }
+    .advantage-point p { color: rgba(255,255,255,0.75); margin: 0; font-size: 0.95rem; }
+
+    /* ---------- Services ---------- */
+    .service-card {
+      background: #fff; border: 1px solid #eaeef3; border-radius: 16px;
+      padding: 36px 28px; height: 100%;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .service-card:hover { transform: translateY(-8px); box-shadow: 0 18px 44px rgba(10,44,78,0.12); border-color: transparent; }
+    .service-card .ico {
+      width: 60px; height: 60px; border-radius: 14px;
+      background: linear-gradient(150deg, var(--navy), #0d3a66); color: var(--gold);
+      display: grid; place-items: center; font-size: 1.7rem; margin-bottom: 20px;
+    }
+    .service-card h3 { font-size: 1.18rem; margin-bottom: 12px; }
+    .service-card p { color: var(--muted); font-size: 0.94rem; margin-bottom: 14px; }
+    .service-card .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .service-card .tags span {
+      font-size: 0.72rem; font-weight: 600; color: var(--navy);
+      background: var(--light); border-radius: 6px; padding: 4px 9px;
     }
 
-   .advantage-item {
-        display: flex;
-        align-items: flex-start;
-        margin-bottom: 30px;
+    /* ---------- Capabilities strip ---------- */
+    #capabilities { background: var(--light); }
+    .cap-group { text-align: center; }
+    .cap-group h4 { font-size: 0.82rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 18px; font-weight: 700; }
+    .cap-pill {
+      display: inline-block; margin: 5px; font-weight: 600; font-size: 0.9rem; color: var(--navy);
+      background: #fff; border: 1px solid #e3e9f0; border-radius: 50px; padding: 9px 18px;
     }
+    .cap-pill i { color: var(--gold); margin-right: 7px; }
+    .cap-examples { margin: 16px auto 0; max-width: 280px; font-size: 0.82rem; color: var(--muted); }
 
-   .advantage-item .icon {
-        font-size: 2rem;
-        color: var(--primary-color);
-        margin-right: 20px;
-        margin-top: 5px;
-    }
-
-   .advantage-item h5 {
-        margin-bottom: 5px;
-    }
-    
-   .part-icon {
-        font-size: 2.5rem;
-        color: var(--primary-color);
-        margin-bottom: 10px;
-    }
-   .part-icon + h6 {
-        font-weight: 700;
-        color: var(--primary-color);
-    }
-
-
+    /* ---------- Contact ---------- */
     #contact {
-      background: linear-gradient(rgba(10, 44, 78, 0.9), rgba(10, 44, 78, 0.9)), url('https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?q=80&w=2070&auto=format&fit=crop') no-repeat center center;
-      background-size: cover;
-      color: var(--light-text-color);
+      background:
+        radial-gradient(800px 400px at 50% -20%, rgba(212,160,23,0.16), transparent 60%),
+        linear-gradient(160deg, var(--navy-deep), var(--navy));
+      color: #fff; text-align: center;
     }
+    #contact h2 { color: #fff; }
+    #contact .kicker { color: var(--gold); }
+    #contact .lead { color: rgba(255,255,255,0.85); max-width: 600px; margin: 0 auto 36px; }
+    .contact-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; }
+    .contact-chip {
+      display: inline-flex; align-items: center; gap: 10px; text-decoration: none;
+      color: #fff; font-weight: 600;
+      background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 50px; padding: 12px 24px; transition: all 0.25s ease;
+    }
+    .contact-chip:hover { color: var(--navy); background: var(--gold); border-color: var(--gold); transform: translateY(-2px); }
+    .contact-chip i { font-size: 1.2rem; }
 
-    #contact h2, #contact .lead {
-        color: var(--light-text-color);
-    }
-    
-   .contact-info a {
-        color: var(--light-text-color);
-        text-decoration: none;
-        font-size: 1.1rem;
-        transition: color 0.3s ease;
-    }
+    /* ---------- Footer ---------- */
+    footer { background: var(--navy-deep); color: rgba(255,255,255,0.7); text-align: center; padding: 28px 0; font-size: 0.88rem; }
+    footer a { color: rgba(255,255,255,0.7); text-decoration: none; }
+    footer a:hover { color: var(--gold); }
 
-   .contact-info a:hover {
-        color: var(--accent-color);
-    }
-
-   .contact-info .icon {
-        font-size: 1.5rem;
-        color: var(--accent-color);
-    }
-
-    footer {
-      background: var(--primary-color);
-      color: var(--light-text-color);
-      text-align: center;
-      padding: 30px 0;
-      font-size: 0.9rem;
+    /* ---------- Scroll reveal ---------- */
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .reveal.in { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) {
+      * { scroll-behavior: auto; }
+      .reveal { opacity: 1; transform: none; transition: none; }
     }
   </style>
 </head>
 <body>
-  <header class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
-    <div class="container">
-      <a class="navbar-brand" href="#">AV-ionics.ca</a>
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
-        <span class="navbar-toggler-icon"></span>
-      </button>
-      <div class="collapse navbar-collapse" id="navMenu">
-        <ul class="navbar-nav ms-auto">
-          <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
-          <li class="nav-item"><a class="nav-link" href="#advantage">Our Advantage</a></li>
-          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
-        </ul>
+  <!-- ============ NAV ============ -->
+  <header>
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top" id="mainNav">
+      <div class="container">
+        <a class="navbar-brand" href="#top" aria-label="AV-ionics home">
+          AV<span class="b-dash">-</span>IONICS<span class="b-tld">.ca</span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navMenu">
+          <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+            <li class="nav-item"><a class="nav-link px-3" href="#advantage">Why Us</a></li>
+            <li class="nav-item"><a class="nav-link px-3" href="#services">Services</a></li>
+            <li class="nav-item"><a class="nav-link px-3" href="#capabilities">Capabilities</a></li>
+            <li class="nav-item ms-lg-2"><a class="btn btn-gold btn-sm px-3 py-2" href="#contact">Get in Touch</a></li>
+          </ul>
+        </div>
       </div>
-    </div>
+    </nav>
   </header>
 
-  <section class="hero">
-    <div class="container">
-      <h1>Engineering Excellence in Aviation</h1>
-      <p>AV-ionics.ca delivers premier design, engineering, and certification solutions for the global aerospace industry. We navigate the complexities of airworthiness, turning your vision into a certified reality.</p>
-      <a href="#contact" class="btn btn-primary-custom">Get in Touch</a>
-    </div>
-  </section>
+  <main id="top">
+    <!-- ============ HERO ============ -->
+    <section class="hero">
+      <div class="container">
+        <span class="eyebrow">TCCA · FAA · EASA Certification</span>
+        <h1>Aircraft certification,<br />from the people who used to <span class="accent">grant&nbsp;it</span>.</h1>
+        <p class="lead">
+          AV-ionics delivers STCs, RDAs and PDAs led by former Transport Canada certification managers.
+          Avionics, EWIS, structures and flight test — engineered to be certified right the first time.
+        </p>
+        <div class="d-flex flex-wrap justify-content-center gap-3">
+          <a href="#contact" class="btn btn-gold">Discuss your modification</a>
+          <a href="#services" class="btn btn-outline-light-custom">See what we do</a>
+        </div>
+        <div class="proof-bar">
+          <span><i class="bi bi-patch-check-fill"></i>Part 23 · 25 · 27 · 29 · 31</span>
+          <span><i class="bi bi-airplane-fill"></i>Transport airplanes &amp; rotorcraft</span>
+          <span><i class="bi bi-globe-americas"></i>TCCA · FAA · EASA</span>
+        </div>
+      </div>
+    </section>
 
-  <section id="services">
-    <div class="container">
-      <div class="section-title">
-        <h2>Comprehensive Aerospace Solutions</h2>
-        <p class="lead">We offer a full suite of services to support your aircraft modification and certification needs from start to finish.</p>
-      </div>
-      <div class="row g-4">
-        <div class="col-lg-3 col-md-6">
-          <div class="service-card">
-            <div class="icon"><i class="bi bi-patch-check"></i></div>
-            <h5>Design & Certification</h5>
-            <p>End-to-end support for STCs, RDAs, and PDAs. We manage the entire lifecycle, ensuring full regulatory compliance with TCCA, FAA, and EASA.</p>
+    <!-- ============ ADVANTAGE / WHY US ============ -->
+    <section id="advantage">
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-6 reveal">
+            <span class="kicker">The AV-ionics advantage</span>
+            <p class="advantage-lead">
+              We've sat on <span class="hl">both sides</span> of the certification desk. Our team includes former
+              <span class="hl">Transport Canada Project Certification Managers</span> — so we know exactly what
+              approval takes, before you build it.
+            </p>
           </div>
-        </div>
-        <div class="col-lg-3 col-md-6">
-          <div class="service-card">
-            <div class="icon"><i class="bi bi-motherboard"></i></div>
-            <h5>Systems & Avionics</h5>
-            <p>Specializing in complex electrical and avionics system design, including SSA, EWIS, and ELA reports to meet the highest safety standards.</p>
-          </div>
-        </div>
-        <div class="col-lg-3 col-md-6">
-          <div class="service-card">
-            <div class="icon"><i class="bi bi-bounding-box-circles"></i></div>
-            <h5>Structural Integration</h5>
-            <p>Expert project management for modifications involving both systems and structures, delivering a single, cohesive certification package.</p>
-          </div>
-        </div>
-        <div class="col-lg-3 col-md-6">
-          <div class="service-card">
-            <div class="icon"><i class="bi bi-airplane"></i></div>
-            <h5>Flight Test Support</h5>
-            <p>Hands-on support for certification test programs. We develop robust Ground and Flight Test Plans for fixed-wing and rotary-wing aircraft.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="advantage">
-    <div class="container">
-      <div class="section-title">
-        <h2>The AV-ionics Advantage</h2>
-        <p class="lead">Our unique combination of experience, insight, and expertise sets us apart and ensures your project's success.</p>
-      </div>
-      <div class="row justify-content-center">
-        <div class="col-lg-8">
-            <div class="advantage-item">
-                <div class="icon"><i class="bi bi-shield-check"></i></div>
-                <div>
-                    <h5>Unmatched Regulatory Insight</h5>
-                    <p>Our team includes former Transport Canada (TCCA) Project Certification Managers. This insider perspective provides an unparalleled advantage in navigating the regulatory landscape, mitigating risks, and preventing costly delays.</p>
-                </div>
+          <div class="col-lg-6 reveal">
+            <div class="advantage-point">
+              <div class="ico"><i class="bi bi-shield-check"></i></div>
+              <div>
+                <h5>Regulator-side insight</h5>
+                <p>We anticipate the findings, paperwork and pitfalls that delay programs — and design around them from day one.</p>
+              </div>
             </div>
-            <div class="advantage-item">
-                <div class="icon"><i class="bi bi-gear-wide-connected"></i></div>
-                <div>
-                    <h5>Versatile Platform Expertise</h5>
-                    <p>We have a proven track record across a wide spectrum of aircraft, from transport category airplanes like the DHC-8 and CRJ series to helicopters such as the Bell 429 and Airbus H160.</p>
-                </div>
+            <div class="advantage-point">
+              <div class="ico"><i class="bi bi-gear-wide-connected"></i></div>
+              <div>
+                <h5>Proven across platforms</h5>
+                <p>From transport airplanes like the Boeing 737, DHC-8 and CRJ to rotorcraft such as the Bell 429 and Airbus H160.</p>
+              </div>
             </div>
-            <div class="advantage-item">
-                <div class="icon"><i class="bi bi-kanban"></i></div>
-                <div>
-                    <h5>Turnkey Project Management</h5>
-                    <p>We lead projects from initial concept through detailed design, testing, and final certification. Our hands-on approach ensures your program is managed efficiently and grounded in technical reality.</p>
-                </div>
+            <div class="advantage-point">
+              <div class="ico"><i class="bi bi-lightning-charge"></i></div>
+              <div>
+                <h5>Small team, direct access</h5>
+                <p>You work with the engineers doing the work — no layers, no handoffs, no surprises at the finish line.</p>
+              </div>
             </div>
+          </div>
         </div>
       </div>
+    </section>
 
-      <div class="text-center mt-5 pt-5">
-          <h3 class="mb-4">Broad Certification Basis Expertise</h3>
-          <p class="lead" style="max-width: 800px; margin: 0 auto 40px;">We possess comprehensive experience certifying modifications across all major airworthiness standards for a diverse range of aviation assets.</p>
-      </div>
-      <div class="row g-4 justify-content-center">
-          <div class="col-6 col-md-4 col-lg-2 text-center">
-              <div class="part-icon"><i class="bi bi-airplane-engines"></i></div>
-              <h6>Part 23 & 25</h6>
-              <p class="text-muted small">Commuter & Transport Airplanes</p>
-          </div>
-          <div class="col-6 col-md-4 col-lg-2 text-center">
-              <div class="part-icon"><i class="bi bi-fan"></i></div>
-              <h6>Part 27 & 29</h6>
-              <p class="text-muted small">Normal & Transport Rotorcraft</p>
-          </div>
-          <div class="col-6 col-md-4 col-lg-2 text-center">
-              <div class="part-icon"><i class="bi bi-balloon"></i></div>
-              <h6>Part 31</h6>
-              <p class="text-muted small">Manned Free Balloons</p>
-          </div>
-      </div>
-
-    </div>
-  </section>
-
-  <section id="contact">
-    <div class="container">
-      <div class="section-title">
-        <h2>Start Your Next Project With Us</h2>
-        <p class="lead">Ready to discuss your certification and engineering needs? Reach out today for a consultation. We're here to help you achieve your goals with clarity and efficiency.</p>
-      </div>
-      <div class="row justify-content-center text-center">
-        <div class="col-md-8">
-            <div class="contact-info d-flex flex-column flex-md-row justify-content-center align-items-center gap-5">
-                <div class="d-flex align-items-center gap-3">
-                    <div class="icon"><i class="bi bi-envelope-fill"></i></div>
-                    <a href="mailto:shaz@av-ionics.ca">shaz@av-ionics.ca</a>
-                </div>
-                <div class="d-flex align-items-center gap-3">
-                    <div class="icon"><i class="bi bi-linkedin"></i></div>
-                    <a href="https://www.linkedin.com/in/shashank-sunil-53a3312a/" target="_blank">Connect on LinkedIn</a>
-                </div>
+    <!-- ============ SERVICES ============ -->
+    <section id="services">
+      <div class="container">
+        <div class="section-title reveal">
+          <span class="kicker">What we do</span>
+          <h2>Certification, end to end</h2>
+          <p>Four focused service lines that carry an aircraft modification from concept to a signed approval.</p>
+        </div>
+        <div class="row g-4">
+          <div class="col-lg-3 col-md-6 reveal">
+            <div class="service-card">
+              <div class="ico"><i class="bi bi-patch-check"></i></div>
+              <h3>Design &amp; Certification</h3>
+              <p>End-to-end approval programs managed for full regulatory compliance, the first time through.</p>
+              <div class="tags"><span>STC</span><span>RDA</span><span>PDA</span></div>
             </div>
+          </div>
+          <div class="col-lg-3 col-md-6 reveal">
+            <div class="service-card">
+              <div class="ico"><i class="bi bi-motherboard"></i></div>
+              <h3>Avionics &amp; Electrical</h3>
+              <p>Complex avionics and electrical system design backed by the safety analyses regulators expect.</p>
+              <div class="tags"><span>SSA</span><span>EWIS</span><span>ELA</span></div>
+            </div>
+          </div>
+          <div class="col-lg-3 col-md-6 reveal">
+            <div class="service-card">
+              <div class="ico"><i class="bi bi-bounding-box-circles"></i></div>
+              <h3>Structural Integration</h3>
+              <p>Modifications spanning systems and structure, delivered as one cohesive certification package.</p>
+              <div class="tags"><span>Analysis</span><span>Substantiation</span></div>
+            </div>
+          </div>
+          <div class="col-lg-3 col-md-6 reveal">
+            <div class="service-card">
+              <div class="ico"><i class="bi bi-airplane"></i></div>
+              <h3>Flight Test Support</h3>
+              <p>Robust ground and flight test plans for fixed-wing and rotary-wing certification programs.</p>
+              <div class="tags"><span>Fixed-wing</span><span>Rotary-wing</span></div>
+            </div>
+          </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
+    <!-- ============ CAPABILITIES ============ -->
+    <section id="capabilities">
+      <div class="container">
+        <div class="section-title reveal">
+          <span class="kicker">Certification basis expertise</span>
+          <h2>Broad coverage, deep specialism</h2>
+          <p>Experience certifying modifications across every major airworthiness standard, authority and asset type.</p>
+        </div>
+        <div class="row g-5 justify-content-center">
+          <div class="col-md-4 cap-group reveal">
+            <h4>Certification Basis</h4>
+            <span class="cap-pill"><i class="bi bi-airplane-engines"></i>Part 23 &amp; 25</span>
+            <span class="cap-pill"><i class="bi bi-fan"></i>Part 27 &amp; 29</span>
+            <span class="cap-pill"><i class="bi bi-balloon"></i>Part 31</span>
+          </div>
+          <div class="col-md-4 cap-group reveal">
+            <h4>Authorities</h4>
+            <span class="cap-pill"><i class="bi bi-shield-check"></i>TCCA</span>
+            <span class="cap-pill"><i class="bi bi-shield-check"></i>FAA</span>
+            <span class="cap-pill"><i class="bi bi-shield-check"></i>EASA</span>
+          </div>
+          <div class="col-md-4 cap-group reveal">
+            <h4>Platforms</h4>
+            <span class="cap-pill"><i class="bi bi-airplane"></i>Transport Airplanes</span>
+            <span class="cap-pill"><i class="bi bi-fan"></i>Rotorcraft</span>
+            <span class="cap-pill"><i class="bi bi-airplane-engines"></i>Commuter &amp; GA</span>
+            <p class="cap-examples">Boeing 737 · DHC-8 · CRJ Series · Bell 429 · Airbus H160</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section id="contact">
+      <div class="container">
+        <div class="section-title reveal">
+          <span class="kicker">Start a conversation</span>
+          <h2>Have a modification in mind?</h2>
+          <p class="lead">Tell us about your program. We'll tell you what it takes to certify it — clearly, and from experience.</p>
+        </div>
+        <div class="contact-links reveal">
+          <a class="contact-chip" href="mailto:shaz@av-ionics.ca">
+            <i class="bi bi-envelope-fill"></i> shaz@av-ionics.ca
+          </a>
+          <a class="contact-chip" href="https://www.linkedin.com/in/shashank-sunil-53a3312a/" target="_blank" rel="noopener">
+            <i class="bi bi-linkedin"></i> Connect on LinkedIn
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
   <footer>
     <div class="container">
-      <p>&copy; 2025 AV-ionics.ca. All rights reserved.</p>
+      <p class="mb-0">&copy; 2026 AV-ionics.ca · Aircraft certification &amp; engineering · <a href="mailto:shaz@av-ionics.ca">shaz@av-ionics.ca</a></p>
     </div>
   </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Navbar shrink on scroll
+    const nav = document.getElementById('mainNav');
+    const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 30);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+
+    // Collapse mobile menu after a link tap
+    document.querySelectorAll('#navMenu a').forEach((a) =>
+      a.addEventListener('click', () => {
+        const open = document.querySelector('#navMenu.show');
+        if (open) bootstrap.Collapse.getOrCreateInstance(open).hide();
+      })
+    );
+
+    // Scroll reveal
+    const io = new IntersectionObserver(
+      (entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }),
+      { threshold: 0.15 }
+    );
+    document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+  </script>
 </body>
 </html>

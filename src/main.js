@@ -1,5 +1,7 @@
 import * as THREE from 'three';
-import { buildAircraft, GROUND_Y, X } from './aircraft.js';
+import { buildAircraft, GROUND_Y, SCALE, X as XM } from './aircraft.js';
+
+const X = (s) => XM(s) * SCALE; // station to scene units
 
 const $ = (q, r = document) => [...r.querySelectorAll(q)];
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -25,10 +27,11 @@ const STOPS = {
   sides: { az: -90, el: 90, w: 60, h: 98, roll: 420, near: 22.5, ...WHITE, m: { w: 40, h: 80 } },
   sidesEnd: { az: -90, el: 90, w: 60, h: 98, sy: 0.12, roll: 640, near: 22.5, ...WHITE, m: { w: 40, h: 80 } },
   svc: { az: -122, el: 40, w: 60, h: 44, sx: 0, sy: -0.3, ground: 0, gear: 0, near: 22.5, roll: 760, scan: 4, light: 0.8, ...NAVY },
-  s1: { az: -52, el: 30, w: 76, h: 40, sx: 0.32, ground: 0, gear: 0, near: 22.5, roll: 760, scan: -24, st: 0.4, hn: 0.42, bx: 0.4, light: 0.8, ...NAVY, m: { w: 44, sx: 0, sy: 0.38 } },
-  s2: { tx: X(8), ty: -0.1, az: 34, el: 15, w: 35, h: 17, sx: 0.36, shade: 1, ground: 0, gear: 0, near: 22.5, roll: 760, scan: -24, st: 0.16, hn: 1, bx: 1, light: 0.8, ...NAVY, m: { w: 17, sx: 0, sy: 0.4, shade: 0 } },
-  s3: { tx: X(17.5), ty: 0, tz: 4, az: -38, el: 46, w: 58, h: 30, sx: 0.38, shade: 1, ground: 0, gear: 0, near: 22.5, roll: 760, scan: -24, st: 0.95, hn: 0.12, bx: 0.1, light: 0.8, ...NAVY, m: { w: 36, sx: 0, sy: 0.38, shade: 0 } },
-  s4: { az: 38, el: 20, w: 70, h: 38, sx: 0.32, sy: 0.05, bank: -16, pitch: 7, ground: 0, gear: 0, near: 22.5, roll: 760, cloud: 1, shade: 1, light: 1.05, ...SKY, m: { w: 46, sx: 0, sy: 0.36 } },
+  s1: { az: -52, el: 30, w: 64, h: 40, sx: 0.32, ground: 0, gear: 0, near: 22.5, roll: 760, scan: -24, st: 0.4, hn: 0.42, bx: 0.4, light: 0.8, ...NAVY, m: { w: 44, sx: 0, sy: 0.38 } },
+  s2: { tx: X(4.2), ty: 0, az: 34, el: 15, w: 25, h: 12, sx: 0.36, shade: 1, ground: 0, gear: 0, near: 22.5, roll: 760, scan: -24, st: 0.16, hn: 1, bx: 1, light: 0.8, ...NAVY, m: { w: 12, sx: 0, sy: 0.4, shade: 0 } },
+  s2b: { tx: X(9), ty: 0.6, az: 48, el: 24, w: 56, h: 27, sx: 0.36, shade: 1, ground: 0, gear: 0, near: 22.5, roll: 760, scan: -24, st: 0.14, hn: 1, bx: 0.8, light: 0.8, ...NAVY, m: { w: 34, sx: 0, sy: 0.4, shade: 0 } },
+  s3: { tx: X(11), ty: 0.8, tz: 4, az: -38, el: 46, w: 58, h: 30, sx: 0.38, shade: 1, ground: 0, gear: 0, near: 22.5, roll: 760, scan: -24, st: 0.95, hn: 0.12, bx: 0.1, light: 0.8, ...NAVY, m: { w: 36, sx: 0, sy: 0.38, shade: 0 } },
+  s4: { az: 38, el: 20, w: 58, h: 32, sx: 0.32, sy: 0.05, bank: -16, pitch: 7, ground: 0, gear: 0, near: 22.5, roll: 760, cloud: 1, shade: 1, light: 1.05, ...SKY, m: { w: 46, sx: 0, sy: 0.36 } },
   wipe: { az: -30, el: 62, w: 74, h: 60, bank: -6, pitch: 3, ground: 0, gear: 0, near: 22.5, roll: 760, cloud: 1, wipe: 0.5, light: 1.05, c1: '#ffffff', c2: '#ffffff' },
   cap: { az: -58, el: 90, w: 64, h: 44, px: 2, ground: 0, gear: 0, near: 22.5, roll: 760, wipe: 1, ...WHITE, m: { w: 38, sy: -0.66 } },
   capEnd: { az: -58, el: 90, w: 64, h: 44, px: 95, ground: 0, gear: 0, near: 22.5, roll: 760, wipe: 1, ...WHITE, m: { w: 38, sy: -0.66 } },
@@ -113,7 +116,7 @@ function start() {
 
   /* ---------- scroll timeline ---------- */
   const marks = $('[data-k]').map((el) => ({ el, k: el.dataset.k, y: 0 })), panes = $('[data-pane]').map((el) => ({ el, o: -1 }));
-  const labels = $('[data-at]').map((el) => { const [s, y, z] = el.dataset.at.split(',').map(Number); return { el, w: 0, p: new THREE.Vector3(X(s), y, z), step: el.dataset.step }; });
+  const labels = $('[data-at]').map((el) => { const [s, y, z] = el.dataset.at.split(',').map(Number); return { el, w: 0, p: new THREE.Vector3(X(s), y * SCALE, z * SCALE), step: el.dataset.step }; });
   const scrim = document.querySelector('.scrim'), ghostWord = document.querySelector('.ghost-word');
   let W = 1, H = 1, mode = 'd', P = null, dirty = true;
   const layout = () => {
@@ -162,10 +165,11 @@ function start() {
     const air = 1 - s.ground, bob = air * (1 - Math.min(1, s.st));
     plane.position.set(s.px, s.py + Math.sin(T * 0.7) * 0.22 * bob, s.pz);
     plane.rotation.set((s.bank + Math.sin(T * 0.5) * 1.1 * bob) * D, 0, (s.pitch + Math.sin(T * 0.43 + 1) * 0.35 * bob) * D, 'YZX');
-    ac.gear.visible = s.gear > 0.02; ac.gear.position.y = (1 - s.gear) * 2.1;
-    for (const w of ac.wheels) w.o.rotation.z = -s.roll / w.r;
-    for (const q of ac.fans) q.rotation.x = -(T * 5 + s.roll * 0.5);
-    ac.U.uScan.value = s.scan; ac.U.uTime.value = T;
+    ac.gear.visible = s.gear > 0.02; ac.gear.position.y = (1 - s.gear) * 1.6;
+    for (const w of ac.wheels) w.o.rotation.z = -s.roll / (w.r * SCALE);
+    for (const q of ac.fans) q.rotation.x = -(0.5 + T * 11 + s.roll * 0.5);
+    for (const q of ac.discs) { q.visible = s.scan > q.position.x * SCALE; q.material.opacity = reduced ? 0 : 0.9; }
+    ac.U.uScan.value = s.scan / SCALE; ac.U.uTime.value = T;
     const xr = s.scan < 19.5; ac.ghost.visible = ac.guts.visible = xr; ac.solid.visible = s.scan > -19.4;
     ac.mats.structure.uniforms.uA.value = s.st; ac.mats.harness.uniforms.uA.value = s.hn; ac.mats.box.uniforms.uA.value = s.bx * 0.5; ac.mats.edge.uniforms.uA.value = s.bx;
     const L = s.lamps, bl = reduced ? 1 : Math.pow(Math.max(0, Math.sin(T * 2.6)), 24);

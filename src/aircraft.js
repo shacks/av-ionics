@@ -1,21 +1,24 @@
-// Procedural generic twin-jet. Original geometry, not a replica of any type.
+// Procedural high-wing regional turboprop. Proportions follow a 50-seat Dash 8 class aircraft;
+// unbranded and approximate, not a measured replica.
 // Axes: +X nose, +Y up, +Z right wing. Units are metres. s = station aft of the nose.
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 
-export const LEN = 38;
-export const GROUND_Y = -3.45;
+export const LEN = 25.7;
+export const SCALE = 1.4; // real metres to scene units
+const GY = -2.2, FEND = 23.6;
+export const GROUND_Y = GY * SCALE;
 export const X = (s) => LEN / 2 - s;
 
 const NAVY = '#0a2c4e', GOLD = '#d4a017';
 
 // station, top, bottom, half width
 const PROFILE = [
-  [0, -0.53, -0.57, 0.02], [0.06, -0.33, -0.78, 0.23], [0.2, -0.17, -0.96, 0.42], [0.5, 0.05, -1.2, 0.68],
-  [1.0, 0.33, -1.44, 0.97], [1.6, 0.64, -1.61, 1.24], [2.2, 1.08, -1.73, 1.45], [2.8, 1.46, -1.81, 1.61],
-  [3.6, 1.75, -1.88, 1.75], [4.6, 1.88, -1.93, 1.85], [6, 1.92, -1.95, 1.88], [12, 1.92, -1.95, 1.88],
-  [18, 1.92, -1.95, 1.88], [24, 1.92, -1.93, 1.88], [27, 1.92, -1.6, 1.83], [30, 1.9, -0.86, 1.6],
-  [33, 1.82, 0.04, 1.14], [36, 1.62, 0.78, 0.56], [37.5, 1.47, 1.06, 0.24], [38, 1.36, 1.18, 0.07],
+  [0, -0.77, -0.81, 0.02], [0.05, -0.64, -0.92, 0.17], [0.2, -0.47, -1.02, 0.35], [0.6, -0.16, -1.13, 0.62],
+  [1.1, 0.12, -1.21, 0.85], [1.7, 0.42, -1.27, 1.04], [2.1, 0.74, -1.3, 1.14], [2.55, 1.02, -1.32, 1.22],
+  [3.2, 1.22, -1.33, 1.3], [4.2, 1.32, -1.34, 1.345], [6, 1.33, -1.34, 1.345], [10, 1.33, -1.34, 1.345],
+  [14, 1.33, -1.34, 1.345], [15.6, 1.32, -1.3, 1.33], [18.2, 1.3, -0.92, 1.17], [20.8, 1.26, -0.26, 0.82],
+  [22.4, 1.2, 0.24, 0.5], [23.3, 1.08, 0.56, 0.27], [23.6, 0.95, 0.72, 0.1],
 ];
 
 // monotone cubic interpolation over the profile table
@@ -28,7 +31,7 @@ function tangents(col) {
 }
 const TAN = [null, tangents(1), tangents(2), tangents(3)];
 export function prof(s) {
-  s = Math.min(LEN, Math.max(0, s));
+  s = Math.min(FEND, Math.max(0, s));
   let i = 0;
   while (i < PROFILE.length - 2 && s > PROFILE[i + 1][0]) i++;
   const a = PROFILE[i], b = PROFILE[i + 1], h = b[0] - a[0], t = (s - a[0]) / h, t2 = t * t, t3 = t2 * t;
@@ -81,9 +84,9 @@ function orientOutward(g, centre) { // make sure faces point away from the centr
 
 function fuselage() {
   const st = [];
-  for (let i = 0; i <= 44; i++) st.push(6 * Math.pow(i / 44, 1.9));
-  for (let i = 1; i <= 26; i++) st.push(6 + (i / 26) * 18);
-  for (let i = 1; i <= 34; i++) st.push(24 + (i / 34) * 14);
+  for (let i = 0; i <= 44; i++) st.push(5 * Math.pow(i / 44, 1.9));
+  for (let i = 1; i <= 20; i++) st.push(5 + (i / 20) * 9.5);
+  for (let i = 1; i <= 34; i++) st.push(14.5 + (i / 34) * (FEND - 14.5));
   const C = 73;
   const g = grid(st.length, C, (i, j) => { const a = (j / (C - 1)) * Math.PI * 2; return [skin(st[i], a), st[i] / LEN, j / (C - 1)]; }, true);
   return orientOutward(g, (x) => [x, prof(LEN / 2 - x).c, 0]);
@@ -119,28 +122,25 @@ function surface(sections, camber = 0.015) {
 }
 const mirror = (secs) => secs.map((q) => ({ ...q, z: -q.z, n: [q.n[0], -q.n[1]] }));
 
-export const wingY = (z) => -1.2 + Math.max(0, Math.abs(z) - 1.6) * 0.105;
-export const wingLE = (z) => 13.2 + (Math.abs(z) - 1.9) * 0.52;
+export const wingY = (z) => 1.42 + Math.max(0, Math.abs(z) - 4) * 0.044;
 const WING = [
-  { s: 12.3, y: -1.25, z: 0.2, c: 8.9, t: 0.14, n: [1, 0] },
-  { s: 13.2, y: -1.18, z: 1.9, c: 7.8, t: 0.135, n: [1, 0] },
-  { s: 15.2, y: wingY(5.8), z: 5.8, c: 4.95, t: 0.118, n: [1, 0] },
-  { s: 18.1, y: wingY(11.4), z: 11.4, c: 3.25, t: 0.105, n: [1, 0] },
-  { s: 21.0, y: wingY(16.9), z: 16.9, c: 1.6, t: 0.1, n: [1, 0] },
-  { s: 21.35, y: wingY(16.9) + 0.12, z: 17.35, c: 1.4, t: 0.095, n: [0.85, -0.5] },
-  { s: 21.9, y: wingY(16.9) + 0.62, z: 17.72, c: 1.12, t: 0.09, n: [0.35, -0.94] },
-  { s: 23.1, y: wingY(16.9) + 2.35, z: 18.05, c: 0.58, t: 0.085, n: [0.12, -1] },
+  { s: 9.75, y: 1.42, z: 0, c: 2.75, t: 0.17, n: [1, 0] },
+  { s: 9.75, y: 1.42, z: 4, c: 2.75, t: 0.17, n: [1, 0] },
+  { s: 10.2, y: wingY(9), z: 9, c: 1.98, t: 0.145, n: [1, 0] },
+  { s: 10.6, y: wingY(13.4), z: 13.4, c: 1.3, t: 0.125, n: [1, 0] },
+  { s: 10.85, y: wingY(13.7), z: 13.7, c: 0.86, t: 0.06, n: [1, 0] },
 ];
+const TY = 5.12;
 const HSTAB = [
-  { s: 32.5, y: 1.0, z: 0.2, c: 4.1, t: 0.1, n: [1, 0] },
-  { s: 34.6, y: 1.42, z: 3.6, c: 2.75, t: 0.095, n: [1, 0] },
-  { s: 36.75, y: 1.86, z: 7.1, c: 1.35, t: 0.09, n: [1, 0] },
+  { s: 22.45, y: TY, z: 0, c: 2.3, t: 0.12, n: [1, 0] },
+  { s: 23.2, y: TY, z: 3.75, c: 1.6, t: 0.11, n: [1, 0] },
+  { s: 23.45, y: TY, z: 3.96, c: 1.2, t: 0.06, n: [1, 0] },
 ];
 const FIN = [
-  { s: 27.6, y: 1.6, z: 0, c: 9.0, t: 0.035, n: [0, 1] },
-  { s: 30.4, y: 2.35, z: 0, c: 6.3, t: 0.07, n: [0, 1] },
-  { s: 31.7, y: 3.4, z: 0, c: 5.25, t: 0.095, n: [0, 1] },
-  { s: 36.0, y: 8.9, z: 0, c: 2.15, t: 0.09, n: [0, 1] },
+  { s: 14.6, y: 1.2, z: 0, c: 8.9, t: 0.02, n: [0, 1] },
+  { s: 17.4, y: 1.62, z: 0, c: 6.2, t: 0.035, n: [0, 1] },
+  { s: 20.15, y: 2.05, z: 0, c: 3.6, t: 0.1, n: [0, 1] },
+  { s: 22.3, y: 5.1, z: 0, c: 2.35, t: 0.11, n: [0, 1] },
 ];
 
 function lathe(pts, s0, y, z, seg = 48) { // pts: [ds aft, r]
@@ -150,7 +150,42 @@ function lathe(pts, s0, y, z, seg = 48) { // pts: [ds aft, r]
   }, true);
   return g;
 }
-const ENG = { s: 11.9, y: -2.02, z: 4.95 };
+const ENG = { s: 7.72, y: 1.0, z: 3.94, r: 1.98 };
+// station, centre height, half height, half width
+const NAC = [
+  [7.92, 1.0, 0.34, 0.34], [7.97, 0.99, 0.42, 0.41], [8.25, 0.94, 0.55, 0.5], [8.9, 0.88, 0.65, 0.57], [10, 0.84, 0.7, 0.6],
+  [11.4, 0.84, 0.68, 0.59], [12.5, 0.9, 0.57, 0.52], [13.4, 1.02, 0.36, 0.36], [14.0, 1.14, 0.18, 0.2], [14.3, 1.2, 0.03, 0.04],
+];
+function nacelle(z) {
+  const seg = 48, rows = [];
+  for (let i = 0; i < NAC.length - 1; i++) for (let k = 0; k < 6; k++) rows.push(i + k / 6);
+  rows.push(NAC.length - 1);
+  const at = (q, c) => { // Catmull-Rom through the table
+    const i = Math.min(NAC.length - 2, Math.floor(q)), f = q - i, P = (k) => NAC[Math.min(NAC.length - 1, Math.max(0, k))][c];
+    if (c === 0) return P(i) + (P(i + 1) - P(i)) * f;
+    const a = P(i - 1), b = P(i), d = P(i + 1), e = P(i + 2);
+    return Math.max(0.02, b + 0.5 * f * (d - a + f * (2 * a - 5 * b + 4 * d - e + f * (3 * (b - d) + e - a))));
+  };
+  const g = grid(rows.length, seg + 1, (i, j) => {
+    const a = (j / seg) * Math.PI * 2, q = rows[i], e = (v) => Math.sign(v) * Math.pow(Math.abs(v), 0.88);
+    return [new THREE.Vector3(X(at(q, 0)), at(q, 1) + at(q, 2) * e(Math.sin(a)), z + at(q, 3) * e(Math.cos(a))), j / seg, i / rows.length];
+  }, true);
+  return orientOutward(g, (x) => [x, 0.92, z]);
+}
+// one propeller, four blades, built around the shaft (y = z = 0)
+function propeller() {
+  const out = [], N = 22, L = 14;
+  for (let b = 0; b < 4; b++) {
+    const g = grid(N, L + 1, (i, j) => {
+      const f = i / (N - 1), rad = 0.2 + f * (ENG.r - 0.2), tw = (68 - 46 * Math.pow(f, 0.75)) * Math.PI / 180;
+      const c = f < 0.12 ? 0.14 + f * 1.2 : 0.284 + 0.05 * Math.sin((f - 0.12) * 3.2) - Math.pow(f, 9) * 0.2;
+      const a = (j / L) * Math.PI * 2, u = Math.cos(a) * c / 2, th = Math.sin(a) * c * (0.13 - 0.09 * f);
+      return [new THREE.Vector3(X(ENG.s) + u * Math.sin(tw) + th * Math.cos(tw), rad, u * Math.cos(tw) - th * Math.sin(tw)), j / L, f];
+    }, true);
+    g.rotateX(b * Math.PI / 2); out.push(g);
+  }
+  return mergeGeometries(out);
+}
 const outward = (y, z) => (g) => orientOutward(g, (x) => [x, y, z]);
 
 function ell(s, y, z, a, b, c, seg = 28) {
@@ -181,24 +216,23 @@ function paintFuselage(W, aniso) {
   r.fillStyle = 'rgb(0,82,0)'; r.fillRect(0, 0, W, H);
 
   // grey belly, then a gold cheat line that climbs into the navy tail
-  const line = (s) => { const base = -0.92; return s < 23 ? base : base + Math.pow((s - 23) / 9, 1.7) * 2.6; };
-  for (const [off, fill] of [[0.16, GOLD], [0, NAVY]]) {
+  const line = (s) => { const base = -0.62; return s < 13.5 ? base : base + Math.pow((s - 13.5) / 6.5, 1.7) * 1.95; };
+  for (const [off, fill] of [[0.11, GOLD], [0, NAVY]]) {
     const pts = [];
-    for (let s = 0.0; s <= 38; s += 0.25) { const p = prof(s); pts.push([s, ang(s, Math.min(p.top, line(s) + off))]); }
-    pts.push([38, 0], [0, 0]); both(c, pts, fill);
+    for (let s = 0.0; s <= 25.5; s += 0.2) { const p = prof(s); pts.push([s, ang(s, Math.min(p.top, line(s) + off))]); }
+    pts.push([25.5, 0], [0, 0]); both(c, pts, fill);
   }
   // panel lines
   c.strokeStyle = 'rgba(40,60,85,.20)'; c.lineWidth = W / 4096;
-  for (let s = 3.9; s < 36; s += 2.55) { c.beginPath(); c.moveTo(px(s), 0); c.lineTo(px(s), H); c.stroke(); }
-  for (const a of [0.55, 1.18, 2.15, 2.75]) for (const q of [a, Math.PI * 2 - a]) { c.beginPath(); c.moveTo(px(3.9), py(q)); c.lineTo(px(33), py(q)); c.stroke(); }
-  c.beginPath(); c.moveTo(px(1.25), 0); c.lineTo(px(1.25), H); c.stroke(); // radome joint
+  for (let s = 3.3; s < 23; s += 1.9) { c.beginPath(); c.moveTo(px(s), 0); c.lineTo(px(s), H); c.stroke(); }
+  for (const a of [0.55, 1.18, 2.15, 2.75]) for (const q of [a, Math.PI * 2 - a]) { c.beginPath(); c.moveTo(px(3.3), py(q)); c.lineTo(px(22), py(q)); c.stroke(); }
+  c.beginPath(); c.moveTo(px(0.85), 0); c.lineTo(px(0.85), H); c.stroke(); // radome joint
 
   // cabin windows
-  const wy = 0.42;
+  const wy = 0.3;
   const pane = (ctx, s, a, w, h, fill) => { ctx.fillStyle = fill; ctx.beginPath(); ctx.roundRect(px(s) - w / 2, py(a) - h / 2, w, h, w * 0.42); ctx.fill(); };
-  const wW = px(0.25), wH = (0.36 / (1.9 * Math.PI * 2)) * H;
-  for (let s = 6.6; s < 29.6; s += 0.508) {
-    if (Math.abs(s - 17.4) < 0.2) continue;
+  const wW = px(0.28), wH = (0.4 / (1.34 * Math.PI * 2)) * H;
+  for (let s = 6.1; s < 16.6; s += 0.76) {
     const a = ang(s, wy);
     for (const q of [a, Math.PI * 2 - a]) {
       pane(c, s, q, wW * 1.5, wH * 1.32, '#d3d9e0'); pane(c, s, q, wW, wH, '#141c28'); pane(r, s, q, wW, wH, 'rgb(0,18,0)');
@@ -212,26 +246,26 @@ function paintFuselage(W, aniso) {
       const yA = Math.min(py(p), py(q)), h = Math.abs(py(p) - py(q)); c.beginPath(); c.roundRect(px(s - w / 2), yA, px(w), h, px(0.12)); c.stroke();
     }
   };
-  door(5.15, -0.72, 1.12, 0.86); door(30.9, -0.35, 1.25, 0.76); door(16.9, -0.1, 0.92, 0.5); door(17.9, -0.1, 0.92, 0.5);
+  door(5.1, -0.78, 0.82, 0.76); door(17.1, -0.55, 0.85, 0.7);
 
   // flight deck glazing: dark surround plus panes with thin posts
   const g = (fn) => { fn(c, '#0d131c'); fn(r, 'rgb(0,14,0)'); };
   g((ctx, f) => {
     const P = Math.PI;
-    both(ctx, [[1.72, P - 0.05], [2.5, P - 0.045], [2.62, P - 0.62], [1.98, ang(1.98, 0.42)]], f);
-    both(ctx, [[2.05, ang(2.05, 0.41)], [2.68, P - 0.66], [3.12, ang(3.12, 1.08)], [3.02, ang(3.02, 0.44)]], f);
-    both(ctx, [[3.1, ang(3.1, 0.46)], [3.2, ang(3.2, 1.06)], [3.62, ang(3.62, 0.98)], [3.72, ang(3.72, 0.56)]], f);
+    both(ctx, [[1.78, P - 0.05], [2.42, P - 0.045], [2.5, P - 0.62], [1.98, ang(1.98, 0.36)]], f);
+    both(ctx, [[2.04, ang(2.04, 0.35)], [2.55, P - 0.68], [2.86, ang(2.86, 0.84)], [2.8, ang(2.8, 0.34)]], f);
+    both(ctx, [[2.87, ang(2.87, 0.35)], [2.93, ang(2.93, 0.82)], [3.22, ang(3.22, 0.76)], [3.28, ang(3.28, 0.4)]], f);
   });
 
   // titles (texture is mirrored on the right-hand side)
   const title = (a, sx, sy) => {
-    c.save(); c.translate(px(10.6), py(a)); c.scale(sx, sy);
-    c.font = `800 ${Math.round(H * 0.075)}px Archivo, Arial, sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle';
+    c.save(); c.translate(px(15.75), py(a)); c.scale(sx, sy);
+    c.font = `800 ${Math.round(H * 0.052)}px Archivo, Arial, sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle';
     c.scale(1.12, 1); const w = c.measureText('AV-IONICS').width; c.textAlign = 'left';
     let x = -w / 2; for (const [t, f] of [['AV', NAVY], ['-', GOLD], ['IONICS', NAVY]]) { c.fillStyle = f; c.fillText(t, x, 0); x += c.measureText(t).width; }
     c.restore();
   };
-  const ta = ang(10.6, 1.22); title(ta, -1, 1); title(Math.PI * 2 - ta, 1, -1);
+  const ta = ang(15.75, 0.93); title(ta, -1, 1); title(Math.PI * 2 - ta, 1, -1);
   return { map: tex(col, true, aniso), rough: tex(rgh, false, aniso) };
 }
 function paintWing(aniso) {
@@ -255,15 +289,10 @@ function paintFin(aniso) {
   c.strokeStyle = 'rgba(255,255,255,.22)'; c.lineWidth = 3; c.beginPath(); c.moveTo(W * 0.7, 0); c.lineTo(W * 0.7, H * 0.8); c.stroke();
   return tex(k, true, aniso);
 }
-function paintFan() {
-  const S = 512, k = canvas(S, S), c = k.getContext('2d'); c.translate(S / 2, S / 2);
-  c.fillStyle = '#0c0f14'; c.beginPath(); c.arc(0, 0, S / 2, 0, 7); c.fill();
-  for (let i = 0; i < 24; i++) {
-    c.save(); c.rotate((i / 24) * Math.PI * 2);
-    const g = c.createLinearGradient(0, -24, 0, 26); g.addColorStop(0, '#8d96a3'); g.addColorStop(0.6, '#39414d'); g.addColorStop(1, '#11151b');
-    c.fillStyle = g; c.beginPath(); c.moveTo(60, -8); c.quadraticCurveTo(150, -34, S / 2 - 6, -22); c.lineTo(S / 2 - 6, 14); c.quadraticCurveTo(150, 4, 60, 10); c.fill(); c.restore();
-  }
-  return tex(k, true, 4);
+function paintDisc() { // blurred propeller arc
+  const S = 512, k = canvas(S, S), c = k.getContext('2d'), g = c.createRadialGradient(S / 2, S / 2, 0, S / 2, S / 2, S / 2);
+  for (const [p, a] of [[0, 0], [0.16, 0.05], [0.5, 0.16], [0.9, 0.2], [0.935, 0.5], [0.985, 0.5], [1, 0]]) g.addColorStop(p, `rgba(${p > 0.92 ? '214,176,70' : '70,82,98'},${a})`);
+  c.fillStyle = g; c.fillRect(0, 0, S, S); return tex(k, true, 4);
 }
 
 /* ---------- assembly ---------- */
@@ -298,42 +327,41 @@ export function buildAircraft({ textureWidth = 4096, anisotropy = 8 } = {}) {
     if (inGhost) { const q = g.clone(); q.deleteAttribute('uv'); skinGeos.push(q); } return me;
   };
   add(fuselage(), M.fus);
-  add(ell(17.3, -1.42, 0, 6.0, 0.82, 2.08, 40), M.navy);
+  add(ell(11.1, 1.2, 0, 2.7, 0.52, 1.02, 40), M.white); // wing-root fairing
   add(surface(WING), M.wing); add(surface(mirror(WING)), M.wing);
+  add(ell(23.6, TY, 0, 1.5, 0.17, 0.2), M.white);
   add(surface(HSTAB, -0.005), M.white); add(surface(mirror(HSTAB), -0.005), M.white);
   add(surface(FIN, 0), M.fin);
 
-  const fans = [];
+  const fans = [], discs = [], discT = paintDisc(), prop = propeller();
+  M.blade = std({ color: '#1b2026', roughness: 0.45, clearcoat: 0.2 });
   for (const sd of [1, -1]) {
     const { s, y } = ENG, z = ENG.z * sd, o = outward(y, z);
-    add(o(lathe([[0.16, 0.985], [0.5, 1.07], [1.1, 1.13], [1.9, 1.12], [2.7, 1.03], [3.45, 0.87]], s, y, z)), M.navy);
-    add(lathe([[0.42, 0.79], [0.2, 0.8], [0.05, 0.85], [0, 0.9], [0.04, 0.95], [0.16, 0.985]], s, y, z), new THREE.MeshPhysicalMaterial().copy(M.metal) && Object.assign(clip(M.metal.clone()), { side: THREE.DoubleSide }));
-    add(lathe([[0.42, 0.79], [1.1, 0.8]], s, y, z), M.dark, false);
-    add(lathe([[3.45, 0.87], [3.3, 0.8], [3.0, 0.62]], s, y, z), M.dark, false);
-    add(o(lathe([[3.0, 0.64], [3.6, 0.58], [4.3, 0.44]], s, y, z)), M.hot);
-    add(o(lathe([[4.1, 0.3], [4.6, 0.2], [5.05, 0.02]], s, y, z)), M.hot);
-    const fan = new THREE.Mesh(new THREE.CircleGeometry(0.8, 48), clip(new THREE.MeshStandardMaterial({ map: paintFan(), roughness: 0.4, metalness: 0.5 })));
-    const g = fan.geometry; g.rotateY(Math.PI / 2); fan.position.set(0, y, z);
-    g.translate(X(s + 0.95), 0, 0); solid.add(fan); fans.push(fan);
-    add(o(lathe([[0.5, 0.01], [0.62, 0.12], [0.95, 0.25]], s, y, z, 24)), M.dark, false);
-    // pylon
-    add(surface([{ s: s + 1.0, y: y + 0.98, z, c: 4.2, t: 0.07, n: [0, 1] }, { s: s + 2.4, y: wingY(z) + 0.05, z, c: 4.0, t: 0.06, n: [0, 1] }], 0), M.white);
-    // flap track fairings
-    for (const fz of [3.6, 7.6, 10.6]) add(ell(wingLE(fz) + (fz < 5 ? 6.0 : 4.0 - (fz - 7) * 0.22), wingY(fz) - 0.2, fz * sd, 1.15, 0.17, 0.14, 14), M.white);
+    add(nacelle(z), M.white);
+    // chin intake, exhaust, spinner
+    add(o(lathe([[0, 0.17], [-0.05, 0.2], [0, 0.23], [0.5, 0.25], [1.5, 0.05]], 8.12, 0.5, z, 28)).scale(1, 1, 1), M.navy, false);
+    add(new THREE.CircleGeometry(0.18, 24).rotateY(Math.PI / 2).translate(X(8.1), 0.5, z), M.dark, false);
+    add(ell(12.0, 0.72, z + sd * 0.5, 0.55, 0.17, 0.14, 20), M.hot);
+    add(o(lathe([[-0.62, 0.01], [-0.58, 0.08], [-0.42, 0.19], [-0.15, 0.29], [0.1, 0.33], [0.2, 0.33]], s, y, z, 32)), M.navy);
+    const f = new THREE.Mesh(prop, M.blade); f.position.set(0, y, z); f.castShadow = true; solid.add(f); fans.push(f);
+    const gb = prop.clone().translate(0, y, z); gb.deleteAttribute('uv'); skinGeos.push(gb);
+    const d = new THREE.Mesh(new THREE.CircleGeometry(ENG.r, 64).rotateY(Math.PI / 2), new THREE.MeshBasicMaterial({ map: discT, transparent: true, depthWrite: false, side: THREE.DoubleSide }));
+    d.position.set(X(s), y, z); d.renderOrder = 2; root.add(d); discs.push(d);
+    for (const fz of [2.2, 6.3, 8.9]) add(ell(12.35 - Math.max(0, fz - 4) * 0.03, wingY(fz) - 0.2, fz * sd, 0.6, 0.1, 0.07, 14), M.white);
   }
 
   // the "modification": satcom radome and blade antennas on the crown
-  add(ell(20.4, 1.93, 0, 1.75, 0.34, 0.62), M.white);
-  for (const [s, up] of [[8.6, 1], [25.6, 1], [9.8, -1], [24.2, -1]]) {
-    const y = up > 0 ? 1.88 : -1.9;
-    add(surface([{ s, y, z: 0, c: 0.52, t: 0.12, n: [0, 1] }, { s: s + 0.26, y: y + 0.46 * up, z: 0, c: 0.26, t: 0.1, n: [0, 1] }], 0), M.white);
+  add(ell(6.6, 1.33, 0, 1.15, 0.23, 0.42), M.white);
+  for (const [s, up] of [[4.3, 1], [13.8, 1], [5.6, -1], [14.2, -1]]) {
+    const y = up > 0 ? 1.29 : -1.31;
+    add(surface([{ s, y, z: 0, c: 0.4, t: 0.12, n: [0, 1] }, { s: s + 0.2, y: y + 0.36 * up, z: 0, c: 0.2, t: 0.1, n: [0, 1] }], 0), M.white);
   }
 
   // landing gear
   const gear = new THREE.Group(); solid.add(gear); const wheels = [];
   const V = (s, y, z) => new THREE.Vector3(X(s), y, z);
   const wheel = (s, z, r, w) => {
-    const g = new THREE.Group(); g.position.set(0, GROUND_Y + r, z);
+    const g = new THREE.Group(); g.position.set(0, GY + r, z);
     const t = new THREE.CylinderGeometry(r, r, w, 30); t.rotateX(Math.PI / 2);
     const h = new THREE.CylinderGeometry(r * 0.56, r * 0.56, w * 1.06, 8); h.rotateX(Math.PI / 2);
     const inner = new THREE.Group(); inner.add(new THREE.Mesh(t, matAt(M.tyre, s)), new THREE.Mesh(h, matAt(M.strut, s)));
@@ -343,16 +371,16 @@ export function buildAircraft({ textureWidth = 4096, anisotropy = 8 } = {}) {
   const plain = new Map();
   function matAt(m) { if (!plain.has(m)) plain.set(m, new THREE.MeshStandardMaterial({ color: m.color, roughness: m.roughness, metalness: m.metalness })); return plain.get(m); }
   for (const sd of [1, -1]) {
-    for (const dz of [-0.36, 0.36]) wheel(19.6, sd * 2.86 + dz, 0.56, 0.36);
-    add(rod(V(19.6, GROUND_Y + 0.5, sd * 2.86), V(19.3, -1.2, sd * 2.75), 0.12), M.strut, false, gear);
-    add(rod(V(19.5, GROUND_Y + 1.2, sd * 2.84), V(19.3, -1.5, sd * 1.3), 0.06), M.strut, false, gear);
-    add(rod(V(19.6, GROUND_Y + 0.56, sd * 2.3), V(19.6, GROUND_Y + 0.56, sd * 3.42), 0.09), M.strut, false, gear);
-    add(box(19.4, -2.0, sd * 3.0, 0.9, 1.3, 0.05), M.navy, false, gear);
-    wheel(4.5, sd * 0.2, 0.35, 0.2);
-    add(box(4.1, -2.05, sd * 0.42, 1.3, 0.5, 0.03), M.navy, false, gear);
+    const mz = sd * ENG.z;
+    for (const dz of [-0.23, 0.23]) wheel(11.7, mz + dz, 0.42, 0.25);
+    add(rod(V(11.7, GY + 0.42, mz), V(11.25, 0.5, mz), 0.085), M.strut, false, gear);
+    add(rod(V(11.65, GY + 0.75, mz), V(10.3, 0.4, mz), 0.055), M.strut, false, gear);
+    add(rod(V(11.7, GY + 0.42, mz - 0.36), V(11.7, GY + 0.42, mz + 0.36), 0.06), M.strut, false, gear);
+    for (const q of [-1, 1]) add(box(11.7, 0.12, mz + q * 0.42, 1.3, 0.34, 0.025), M.white, false, gear);
+    wheel(1.85, sd * 0.14, 0.24, 0.14);
+    add(box(1.55, -1.42, sd * 0.26, 0.8, 0.3, 0.02), M.white, false, gear);
   }
-  add(rod(V(4.5, GROUND_Y + 0.35, 0), V(4.3, -1.6, 0), 0.08), M.strut, false, gear);
-  add(rod(V(4.45, GROUND_Y + 1.0, 0), V(3.6, -1.7, 0), 0.04), M.strut, false, gear);
+  add(rod(V(1.85, GY + 0.24, 0), V(1.75, -1.1, 0), 0.055), M.strut, false, gear);
   gear.traverse((o) => { if (o.isMesh) o.castShadow = true; });
 
   /* ---------- x-ray shell ---------- */
@@ -380,15 +408,15 @@ export function buildAircraft({ textureWidth = 4096, anisotropy = 8 } = {}) {
   };
   // primary structure
   const sPts = [];
-  for (let s = 1.3; s < 36.5; s += 0.55) for (let j = 0; j < 40; j++) sPts.push(skin(s, (j / 40) * Math.PI * 2, 0.975), skin(s, ((j + 1) / 40) * Math.PI * 2, 0.975));
-  for (let q = 0; q < 28; q++) { const a = (q / 28) * Math.PI * 2; for (let s = 3.5; s < 35; s += 0.8) sPts.push(skin(s, a, 0.97), skin(s + 0.8, a, 0.97)); }
+  for (let s = 0.9; s < 23.2; s += 0.42) for (let j = 0; j < 40; j++) sPts.push(skin(s, (j / 40) * Math.PI * 2, 0.975), skin(s, ((j + 1) / 40) * Math.PI * 2, 0.975));
+  for (let q = 0; q < 28; q++) { const a = (q / 28) * Math.PI * 2; for (let s = 2.8; s < 22; s += 0.6) sPts.push(skin(s, a, 0.97), skin(s + 0.6, a, 0.97)); }
   const plan = (secs, n, spars) => {
     const at = (t) => { const k = t * (secs.length - 1), i = Math.min(secs.length - 2, Math.floor(k)), g = k - i, a = secs[i], b = secs[i + 1], m = (p) => a[p] + (b[p] - a[p]) * g; return { s: m('s'), y: m('y'), z: m('z'), c: m('c'), t: m('t'), n: [a.n[0] + (b.n[0] - a.n[0]) * g, a.n[1] + (b.n[1] - a.n[1]) * g] }; };
     const P = (d, x, k) => V(d.s + x * d.c, d.y + k * d.t * d.c * 0.4 * d.n[0], d.z + k * d.t * d.c * 0.4 * d.n[1]);
     for (let i = 0; i <= n; i++) { const d = at(i / n); for (const k of [1, -1]) sPts.push(P(d, 0.12, k), P(d, 0.66, k)); sPts.push(P(d, 0.12, 1), P(d, 0.12, -1), P(d, 0.66, 1), P(d, 0.66, -1)); }
     for (let i = 0; i < n; i++) { const a = at(i / n), b = at((i + 1) / n); for (const x of spars) for (const k of [1, -1]) sPts.push(P(a, x, k), P(b, x, k)); }
   };
-  const inner = WING.slice(0, 5);
+  const inner = WING.slice(0, 4);
   for (const w of [inner, mirror(inner)]) plan(w, 30, [0.12, 0.3, 0.48, 0.66]);
   for (const w of [HSTAB, mirror(HSTAB)]) plan(w, 12, [0.12, 0.66]); plan(FIN.slice(1), 14, [0.12, 0.66]);
   const structure = segs(sPts, flat('#8cc4ff', 0.3));
@@ -397,25 +425,26 @@ export function buildAircraft({ textureWidth = 4096, anisotropy = 8 } = {}) {
   const harness = flat('#ffbe2e', 0.95, true), runs = [];
   const run = (pts, r = 0.05) => { const g = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts, false, 'centripetal'), 90, r, 7); runs.push(g); };
   for (const sd of [1, -1]) {
-    run([V(5.2, -0.9, sd * 0.5), V(6, 0.4, sd * 1.5), V(7, 1.35, sd * 1.05), V(14, 1.45, sd * 0.95), V(20, 1.45, sd * 0.95), V(28, 1.4, sd * 0.8), V(33, 1.2, sd * 0.4), V(36.4, 1.2, 0)], 0.055);
-    run([V(5.2, -1.1, sd * 0.4), V(9, -1.15, sd * 1.1), V(13.2, -1.05, sd * 1.4), V(14.6, -1.0, sd * 2.4), V(16.5, wingY(6), sd * 6), V(19.2, wingY(11.4), sd * 11.4), V(21.6, wingY(16.8), sd * 16.8)], 0.05);
-    run([V(14.6, -1.0, sd * 2.4), V(15.3, wingY(4.9), sd * 4.9), V(14.4, -1.05, sd * 4.95), V(13.4, -1.5, sd * 4.95)], 0.045);
-    run([V(2.9, -0.2, sd * 0.7), V(3.8, -0.7, sd * 0.8), V(5.2, -1.0, sd * 0.5)], 0.045);
-    run([V(20, 1.45, sd * 0.95), V(20.3, 1.75, sd * 0.4), V(20.4, 1.98, 0)], 0.045);
+    run([V(3.6, -0.6, sd * 0.4), V(4.2, 0.3, sd * 1.05), V(4.9, 0.95, sd * 0.75), V(10, 1.02, sd * 0.68), V(15, 1.0, sd * 0.66), V(19, 0.98, sd * 0.45), V(23, 0.92, 0)], 0.036);
+    run([V(3.6, -0.8, sd * 0.35), V(6, -0.85, sd * 0.75), V(12, -0.85, sd * 0.75), V(17, -0.55, sd * 0.6), V(20.5, 0.2, sd * 0.3)], 0.032);
+    run([V(9.3, 1.02, sd * 0.68), V(10.3, 1.36, sd * 1.2), V(10.4, wingY(4), sd * 4), V(10.9, wingY(9), sd * 9), V(11.1, wingY(13.3), sd * 13.3)], 0.034);
+    run([V(10.4, wingY(3.4), sd * 3.4), V(10.1, 1.2, sd * 3.94), V(9.2, 1.05, sd * 3.94), V(8.2, 1.0, sd * 3.94)], 0.034);
+    run([V(2.1, 0.0, sd * 0.5), V(2.8, -0.45, sd * 0.6), V(3.6, -0.7, sd * 0.35)], 0.032);
+    run([V(5.8, 0.98, sd * 0.73), V(6.4, 1.2, sd * 0.3), V(6.6, 1.36, 0)], 0.03);
   }
-  run([V(0.75, -0.55, 0), V(2, -0.9, 0), V(3.6, -1.1, 0), V(5.2, -1.0, 0)], 0.05);
-  run([V(33, 1.2, 0.4), V(34.4, 3.4, 0), V(37, 8.2, 0)], 0.04);
-  run([V(7, 1.35, 1.05), V(8.2, 1.6, 0.4), V(8.8, 1.85, 0)], 0.035);
+  run([V(0.55, -0.62, 0), V(1.4, -0.75, 0), V(2.6, -0.8, 0), V(3.6, -0.7, 0)], 0.034);
+  run([V(20.6, 0.95, 0.35), V(21.6, 2.4, 0), V(23.2, 5.0, 0)], 0.028);
   const hm = new THREE.Mesh(mergeGeometries(runs), harness); hm.renderOrder = 4; guts.add(hm);
 
   // line-replaceable units, racks, displays, radar
   const boxMat = flat('#ffd166', 0.5), boxes = [], edges = [];
   const lru = (s, y, z, a, b, c) => { const g = box(s, y, z, a, b, c); boxes.push(g); const e = new THREE.EdgesGeometry(g).attributes.position; for (let i = 0; i < e.count; i++) edges.push(new THREE.Vector3().fromBufferAttribute(e, i)); };
-  for (let i = 0; i < 5; i++) for (const y of [-1.18, -0.72]) for (const sd of [1, -1]) lru(4.5 + i * 0.46, y, sd * 0.55, 0.34, 0.34, 0.62);
-  for (let i = 0; i < 4; i++) lru(2.62, 0.12, -0.78 + i * 0.52, 0.08, 0.3, 0.42);
-  lru(3.2, -0.28, 0, 0.7, 0.16, 0.42); lru(20.4, 2.0, 0, 1.5, 0.14, 0.7); lru(21.8, 1.35, 0.5, 0.6, 0.18, 0.5);
-  lru(33.6, 1.05, 0, 0.6, 0.3, 0.4);
-  const dish = new THREE.CylinderGeometry(0.42, 0.42, 0.05, 30); dish.rotateZ(Math.PI / 2 + 0.12); dish.translate(X(0.72), -0.55, 0); boxes.push(dish);
+  for (let i = 0; i < 4; i++) for (const y of [-0.82, -0.48, -0.14]) for (const sd of [1, -1]) lru(3.45 + i * 0.34, y, sd * 0.5, 0.25, 0.25, 0.46);
+  for (let i = 0; i < 5; i++) lru(1.98, 0.08, -0.6 + i * 0.3, 0.05, 0.24, 0.25);
+  lru(2.4, -0.2, 0, 0.5, 0.12, 0.3); lru(6.6, 1.38, 0, 1.0, 0.1, 0.46); lru(7.9, 0.95, 0.35, 0.42, 0.13, 0.36);
+  for (const sd of [1, -1]) lru(9.4, 1.0, sd * 3.94, 0.4, 0.22, 0.4);
+  lru(21.2, 0.8, 0, 0.45, 0.22, 0.3);
+  const dish = new THREE.CylinderGeometry(0.27, 0.27, 0.04, 30); dish.rotateZ(Math.PI / 2 + 0.12); dish.translate(X(0.5), -0.65, 0); boxes.push(dish);
   const bm = new THREE.Mesh(mergeGeometries(boxes), boxMat); bm.renderOrder = 4; guts.add(bm);
   const edgeMat = flat('#ffe2a0', 0.9); segs(edges, edgeMat);
 
@@ -424,11 +453,12 @@ export function buildAircraft({ textureWidth = 4096, anisotropy = 8 } = {}) {
   gg.addColorStop(0, 'rgba(255,255,255,1)'); gg.addColorStop(0.18, 'rgba(255,255,255,.7)'); gg.addColorStop(1, 'rgba(255,255,255,0)'); gc.fillStyle = gg; gc.fillRect(0, 0, 64, 64);
   const gt = tex(gl, true, 1), lights = {};
   const lamp = (k, color, p, size) => { const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: gt, color, transparent: true, depthWrite: false })); sp.position.copy(p); sp.scale.setScalar(size); sp.renderOrder = 6; root.add(sp); lights[k] = sp; };
-  lamp('red', '#ff3a2e', V(21.2, wingY(17) + 0.15, -17.6), 1.5); lamp('green', '#2dff8a', V(21.2, wingY(17) + 0.15, 17.6), 1.5);
-  lamp('tail', '#ffffff', V(38.05, 1.27, 0), 1.0); lamp('beacon', '#ff3a2e', V(15.2, 2.02, 0), 1.7);
+  lamp('red', '#ff3a2e', V(11.0, wingY(13.7) + 0.05, -13.75), 1.05); lamp('green', '#2dff8a', V(11.0, wingY(13.7) + 0.05, 13.75), 1.05);
+  lamp('tail', '#ffffff', V(23.7, 0.85, 0), 0.7); lamp('beacon', '#ff3a2e', V(23.2, TY + 0.25, 0), 1.2);
 
+  root.scale.setScalar(SCALE);
   return {
-    root, solid, ghost, guts, gear, fans, wheels, lights, U, ghostMat,
+    root, solid, ghost, guts, gear, fans, discs, wheels, lights, U, ghostMat,
     mats: { structure: structure.material, harness, box: boxMat, edge: edgeMat },
     materials: M,
   };

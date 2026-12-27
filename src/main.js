@@ -131,7 +131,11 @@ function start() {
     for (const k in BASE) if (k[0] !== 'c' || k === 'cr' || k === 'cloud') S[k] = lerp(a[k], b[k], k === 'roll' || k === 'px' ? raw : t);
     // zoom reads as constant speed when interpolated in log space
     S.w = Math.exp(lerp(Math.log(a.w), Math.log(b.w), t)); S.h = Math.exp(lerp(Math.log(a.h), Math.log(b.h), t));
-    const tc = smooth(clamp((raw - 0.3) / 0.4)); S.c1.lerpColors(a.c1, b.c1, tc); S.c2.lerpColors(a.c2, b.c2, tc);
+    // the cloud wipe closes late and opens early, so the page is never blank for long
+    let tc = smooth(clamp((raw - 0.3) / 0.4));
+    if (B.k === 'wipe') { S.wipe = 0.5 * smooth(clamp((raw - 0.5) / 0.5)); tc = smooth(clamp((raw - 0.62) / 0.3)); }
+    if (A.k === 'wipe') S.wipe = 0.5 + 0.5 * smooth(clamp(raw / 0.7));
+    S.c1.lerpColors(a.c1, b.c1, tc); S.c2.lerpColors(a.c2, b.c2, tc);
     S.at = raw < 0.5 ? A.k : B.k; return S;
   };
 

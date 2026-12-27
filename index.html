@@ -28,11 +28,11 @@
 
   <meta name="theme-color" content="#0a2c4e" />
 
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/site.css" />
+  <script>document.documentElement.classList.add("gl")</script>
 
   <!-- Structured data -->
   <script type="application/ld+json">
@@ -70,424 +70,119 @@
   }
   </script>
 
-  <style>
-    :root {
-      --navy: #0a2c4e;
-      --navy-deep: #061d34;
-      --gold: #d4a017;
-      --gold-dark: #b8860b;
-      --text: #2b2f36;
-      --muted: #6c757d;
-      --light: #f7f9fc;
-    }
-
-    * { scroll-behavior: smooth; }
-
-    body {
-      font-family: 'Montserrat', sans-serif;
-      color: var(--text);
-      line-height: 1.7;
-      overflow-x: hidden;
-    }
-
-    h1, h2, h3, h4, h5, h6 { font-weight: 700; color: var(--navy); letter-spacing: -0.01em; }
-
-    .text-gold { color: var(--gold) !important; }
-    .bg-navy { background-color: var(--navy) !important; }
-
-    /* ---------- Navbar ---------- */
-    .navbar {
-      background-color: rgba(6, 29, 52, 0.85);
-      backdrop-filter: saturate(180%) blur(12px);
-      -webkit-backdrop-filter: saturate(180%) blur(12px);
-      transition: padding 0.3s ease, background-color 0.3s ease;
-      padding-top: 0.75rem;
-      padding-bottom: 0.75rem;
-    }
-    .navbar.scrolled { padding-top: 0.35rem; padding-bottom: 0.35rem; box-shadow: 0 6px 24px rgba(0,0,0,0.25); }
-    .navbar-brand {
-      display: flex; align-items: center; padding: 0;
-      font-weight: 800; font-size: 1.35rem; letter-spacing: 0.02em;
-      color: #fff; text-transform: uppercase;
-    }
-    .navbar-brand:hover, .navbar-brand:focus { color: #fff; }
-    .navbar-brand .b-dash { color: var(--gold); margin: 0 1px; }
-    .navbar-brand .b-tld {
-      color: var(--gold); font-weight: 600; font-size: 0.72em;
-      text-transform: lowercase; margin-left: 2px;
-    }
-    .nav-link { font-weight: 500; color: rgba(255,255,255,0.85) !important; transition: color 0.25s ease; }
-    .nav-link:hover, .nav-link:focus { color: var(--gold) !important; }
-
-    .btn-gold {
-      background-color: var(--gold); border: 2px solid var(--gold); color: #fff;
-      padding: 12px 30px; font-weight: 600; border-radius: 50px;
-      transition: all 0.25s ease;
-    }
-    .btn-gold:hover {
-      background-color: var(--gold-dark); border-color: var(--gold-dark); color: #fff;
-      transform: translateY(-2px); box-shadow: 0 10px 24px rgba(212,160,23,0.35);
-    }
-    .btn-outline-light-custom {
-      border: 2px solid rgba(255,255,255,0.6); color: #fff; background: transparent;
-      padding: 12px 30px; font-weight: 600; border-radius: 50px; transition: all 0.25s ease;
-    }
-    .btn-outline-light-custom:hover { background: #fff; color: var(--navy); transform: translateY(-2px); }
-
-    /* ---------- Hero ---------- */
-    .hero {
-      position: relative;
-      background:
-        radial-gradient(1200px 500px at 80% -10%, rgba(212,160,23,0.18), transparent 60%),
-        radial-gradient(900px 500px at 0% 110%, rgba(40,110,180,0.25), transparent 60%),
-        linear-gradient(160deg, var(--navy-deep) 0%, var(--navy) 60%, #0d3a66 100%);
-      color: #fff;
-      padding: 170px 0 110px;
-      text-align: center;
-      overflow: hidden;
-    }
-    .hero::after {
-      content: ""; position: absolute; inset: 0;
-      background-image:
-        linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
-      background-size: 56px 56px;
-      mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, #000 30%, transparent 75%);
-      -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, #000 30%, transparent 75%);
-      pointer-events: none;
-    }
-    .hero .container { position: relative; z-index: 1; }
-    .hero .eyebrow {
-      display: inline-block; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.18em;
-      text-transform: uppercase; color: var(--gold);
-      border: 1px solid rgba(212,160,23,0.4); border-radius: 50px;
-      padding: 6px 16px; margin-bottom: 28px;
-    }
-    .hero h1 {
-      color: #fff; font-weight: 800; line-height: 1.1;
-      font-size: clamp(2.1rem, 5.2vw, 3.9rem); margin-bottom: 22px;
-    }
-    .hero h1 .accent { color: var(--gold); }
-    .hero .lead {
-      font-size: clamp(1rem, 1.6vw, 1.2rem); font-weight: 300;
-      max-width: 720px; margin: 0 auto 36px; color: rgba(255,255,255,0.9);
-    }
-    .proof-bar {
-      display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;
-      max-width: 820px; margin: 48px auto 0;
-    }
-    .proof-bar span {
-      font-size: 0.82rem; font-weight: 500; color: rgba(255,255,255,0.9);
-      background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.14);
-      border-radius: 50px; padding: 7px 16px;
-    }
-    .proof-bar span i { color: var(--gold); margin-right: 6px; }
-
-    /* ---------- Sections ---------- */
-    section { padding: 90px 0; }
-    .section-title { text-align: center; margin-bottom: 56px; }
-    .section-title .kicker {
-      display: block; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.16em;
-      text-transform: uppercase; color: var(--gold); margin-bottom: 12px;
-    }
-    .section-title h2 { font-size: clamp(1.8rem, 3.5vw, 2.5rem); margin-bottom: 14px; }
-    .section-title p { max-width: 640px; margin: 0 auto; color: var(--muted); }
-
-    /* ---------- Advantage (lead differentiator) ---------- */
-    #advantage {
-      background:
-        radial-gradient(900px 400px at 110% 0%, rgba(212,160,23,0.1), transparent 60%),
-        linear-gradient(160deg, var(--navy) 0%, var(--navy-deep) 100%);
-      color: #fff;
-    }
-    #advantage h2, #advantage .display-num { color: #fff; }
-    #advantage .kicker { color: var(--gold); }
-    .advantage-lead { font-size: clamp(1.3rem, 2.4vw, 1.7rem); font-weight: 600; line-height: 1.4; color: #fff; }
-    .advantage-lead .hl { color: var(--gold); }
-    .advantage-point { display: flex; gap: 16px; margin-top: 26px; }
-    .advantage-point .ico {
-      flex: 0 0 auto; width: 46px; height: 46px; border-radius: 12px;
-      background: rgba(212,160,23,0.15); color: var(--gold);
-      display: grid; place-items: center; font-size: 1.4rem;
-    }
-    .advantage-point h5 { color: #fff; margin-bottom: 4px; font-size: 1.05rem; }
-    .advantage-point p { color: rgba(255,255,255,0.75); margin: 0; font-size: 0.95rem; }
-
-    /* ---------- Services ---------- */
-    .service-card {
-      background: #fff; border: 1px solid #eaeef3; border-radius: 16px;
-      padding: 36px 28px; height: 100%;
-      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
-    }
-    .service-card:hover { transform: translateY(-8px); box-shadow: 0 18px 44px rgba(10,44,78,0.12); border-color: transparent; }
-    .service-card .ico {
-      width: 60px; height: 60px; border-radius: 14px;
-      background: linear-gradient(150deg, var(--navy), #0d3a66); color: var(--gold);
-      display: grid; place-items: center; font-size: 1.7rem; margin-bottom: 20px;
-    }
-    .service-card h3 { font-size: 1.18rem; margin-bottom: 12px; }
-    .service-card p { color: var(--muted); font-size: 0.94rem; margin-bottom: 14px; }
-    .service-card .tags { display: flex; flex-wrap: wrap; gap: 6px; }
-    .service-card .tags span {
-      font-size: 0.72rem; font-weight: 600; color: var(--navy);
-      background: var(--light); border-radius: 6px; padding: 4px 9px;
-    }
-
-    /* ---------- Capabilities strip ---------- */
-    #capabilities { background: var(--light); }
-    .cap-group { text-align: center; }
-    .cap-group h4 { font-size: 0.82rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 18px; font-weight: 700; }
-    .cap-pill {
-      display: inline-block; margin: 5px; font-weight: 600; font-size: 0.9rem; color: var(--navy);
-      background: #fff; border: 1px solid #e3e9f0; border-radius: 50px; padding: 9px 18px;
-    }
-    .cap-pill i { color: var(--gold); margin-right: 7px; }
-    .cap-examples { margin: 16px auto 0; max-width: 280px; font-size: 0.82rem; color: var(--muted); }
-
-    /* ---------- Contact ---------- */
-    #contact {
-      background:
-        radial-gradient(800px 400px at 50% -20%, rgba(212,160,23,0.16), transparent 60%),
-        linear-gradient(160deg, var(--navy-deep), var(--navy));
-      color: #fff; text-align: center;
-    }
-    #contact h2 { color: #fff; }
-    #contact .kicker { color: var(--gold); }
-    #contact .lead { color: rgba(255,255,255,0.85); max-width: 600px; margin: 0 auto 36px; }
-    .contact-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; }
-    .contact-chip {
-      display: inline-flex; align-items: center; gap: 10px; text-decoration: none;
-      color: #fff; font-weight: 600;
-      background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.16);
-      border-radius: 50px; padding: 12px 24px; transition: all 0.25s ease;
-    }
-    .contact-chip:hover { color: var(--navy); background: var(--gold); border-color: var(--gold); transform: translateY(-2px); }
-    .contact-chip i { font-size: 1.2rem; }
-
-    /* ---------- Footer ---------- */
-    footer { background: var(--navy-deep); color: rgba(255,255,255,0.7); text-align: center; padding: 28px 0; font-size: 0.88rem; }
-    footer a { color: rgba(255,255,255,0.7); text-decoration: none; }
-    footer a:hover { color: var(--gold); }
-
-    /* ---------- Scroll reveal ---------- */
-    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
-    .reveal.in { opacity: 1; transform: none; }
-    @media (prefers-reduced-motion: reduce) {
-      * { scroll-behavior: auto; }
-      .reveal { opacity: 1; transform: none; transition: none; }
-    }
-  </style>
 </head>
 <body>
-  <!-- ============ NAV ============ -->
-  <header>
-    <nav class="navbar navbar-expand-lg navbar-dark fixed-top" id="mainNav">
-      <div class="container">
-        <a class="navbar-brand" href="#top" aria-label="AV-ionics home">
-          AV<span class="b-dash">-</span>IONICS<span class="b-tld">.ca</span>
-        </a>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation">
-          <span class="navbar-toggler-icon"></span>
-        </button>
-        <div class="collapse navbar-collapse" id="navMenu">
-          <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
-            <li class="nav-item"><a class="nav-link px-3" href="#advantage">Why Us</a></li>
-            <li class="nav-item"><a class="nav-link px-3" href="#services">Services</a></li>
-            <li class="nav-item"><a class="nav-link px-3" href="#capabilities">Capabilities</a></li>
-            <li class="nav-item ms-lg-2"><a class="btn btn-gold btn-sm px-3 py-2" href="#contact">Get in Touch</a></li>
-          </ul>
-        </div>
-      </div>
+  <a class="skip" href="#services">Skip to services</a>
+  <div class="bg" aria-hidden="true"></div>
+  <div class="ghost-word" aria-hidden="true">BOTH SIDES OF THE DESK</div>
+  <canvas id="scene" aria-hidden="true"></canvas>
+  <div class="scrim" aria-hidden="true"></div>
+
+  <header class="nav">
+    <a class="brand" href="#top" aria-label="AV-ionics home">AV<i>-</i>IONICS<small>.ca</small></a>
+    <nav aria-label="Main">
+      <a href="#advantage">Why Us</a>
+      <a href="#services">Services</a>
+      <a href="#capabilities">Capabilities</a>
+      <a class="cta" href="#contact">Get in Touch</a>
     </nav>
   </header>
 
+  <div class="tags" aria-hidden="true">
+    <span data-step="s2" data-at="0.7,-0.5,0">Weather radar</span>
+    <span class="low" data-step="s2" data-at="5.4,-1.3,0.8">E/E bay</span>
+    <span data-step="s2" data-at="11.5,1.45,0.95">EWIS routing</span>
+    <span data-step="s3" data-at="20.4,2.2,0">Antenna installation</span>
+    <span data-step="s3" data-at="17.6,-0.6,8">Wing box</span>
+    <span data-step="s3" data-at="10,1.9,0">Frames and stringers</span>
+  </div>
+
   <main id="top">
-    <!-- ============ HERO ============ -->
-    <section class="hero">
-      <div class="container">
-        <span class="eyebrow">TCCA · FAA · EASA Certification</span>
-        <h1>Aircraft certification,<br />from the people who used to <span class="accent">grant&nbsp;it</span>.</h1>
-        <p class="lead">
-          AV-ionics delivers STCs, RDAs and PDAs led by former Transport Canada certification managers.
-          Avionics, EWIS, structures and flight test — engineered to be certified right the first time.
-        </p>
-        <div class="d-flex flex-wrap justify-content-center gap-3">
-          <a href="#contact" class="btn btn-gold">Discuss your modification</a>
-          <a href="#services" class="btn btn-outline-light-custom">See what we do</a>
-        </div>
-        <div class="proof-bar">
-          <span><i class="bi bi-patch-check-fill"></i>Part 23 · 25 · 27 · 29 · 31</span>
-          <span><i class="bi bi-airplane-fill"></i>Transport airplanes &amp; rotorcraft</span>
-          <span><i class="bi bi-globe-americas"></i>TCCA · FAA · EASA</span>
+    <section class="hero" data-k="hero">
+      <div class="hero-top" data-pane>
+        <h1>Aircraft certification, from the people who used to <em>grant&nbsp;it</em>.</h1>
+      </div>
+      <div class="hero-low" data-pane>
+        <p>AV-ionics delivers STCs, RDAs and PDAs led by former Transport Canada certification managers. Avionics, EWIS, structures and flight test — engineered to be certified right the first time.</p>
+        <div class="acts">
+          <a class="btn gold" href="#contact">Discuss your modification</a>
+          <a class="btn line" href="#services">See what we do</a>
         </div>
       </div>
     </section>
 
-    <!-- ============ ADVANTAGE / WHY US ============ -->
     <section id="advantage">
-      <div class="container">
-        <div class="row align-items-center g-5">
-          <div class="col-lg-6 reveal">
-            <span class="kicker">The AV-ionics advantage</span>
-            <p class="advantage-lead">
-              We've sat on <span class="hl">both sides</span> of the certification desk. Our team includes former
-              <span class="hl">Transport Canada Project Certification Managers</span> — so we know exactly what
-              approval takes, before you build it.
-            </p>
-          </div>
-          <div class="col-lg-6 reveal">
-            <div class="advantage-point">
-              <div class="ico"><i class="bi bi-shield-check"></i></div>
-              <div>
-                <h5>Regulator-side insight</h5>
-                <p>We anticipate the findings, paperwork and pitfalls that delay programs — and design around them from day one.</p>
-              </div>
-            </div>
-            <div class="advantage-point">
-              <div class="ico"><i class="bi bi-gear-wide-connected"></i></div>
-              <div>
-                <h5>Proven across platforms</h5>
-                <p>From transport airplanes like the Boeing 737, DHC-8 and CRJ to rotorcraft such as the Bell 429 and Airbus H160.</p>
-              </div>
-            </div>
-            <div class="advantage-point">
-              <div class="ico"><i class="bi bi-lightning-charge"></i></div>
-              <div>
-                <h5>Small team, direct access</h5>
-                <p>You work with the engineers doing the work — no layers, no handoffs, no surprises at the finish line.</p>
-              </div>
-            </div>
-          </div>
+      <div class="adv" data-k="adv">
+        <div class="adv-in" data-pane data-out="0.34">
+          <h2>We've sat on <em>both sides</em> of the certification desk.</h2>
+          <p>Our team includes former Transport Canada Project Certification Managers — so we know exactly what approval takes, before you build it.</p>
         </div>
+      </div>
+      <div class="gap" data-k="crane"></div>
+      <div class="sides">
+        <div class="stop" data-k="sides"></div>
+        <article data-pane class="l"><h3>Regulator-side insight</h3><p>We anticipate the findings, paperwork and pitfalls that delay programs — and design around them from day one.</p></article>
+        <article data-pane class="r"><h3>Proven across platforms</h3><p>From transport airplanes like the Boeing 737, DHC-8 and CRJ to rotorcraft such as the Bell 429 and Airbus H160.</p></article>
+        <article data-pane class="l"><h3>Small team, direct access</h3><p>You work with the engineers doing the work — no layers, no handoffs, no surprises at the finish line.</p></article>
+        <div class="stop end" data-k="sidesEnd"></div>
       </div>
     </section>
 
-    <!-- ============ SERVICES ============ -->
     <section id="services">
-      <div class="container">
-        <div class="section-title reveal">
-          <span class="kicker">What we do</span>
-          <h2>Certification, end to end</h2>
-          <p>Four focused service lines that carry an aircraft modification from concept to a signed approval.</p>
-        </div>
-        <div class="row g-4">
-          <div class="col-lg-3 col-md-6 reveal">
-            <div class="service-card">
-              <div class="ico"><i class="bi bi-patch-check"></i></div>
-              <h3>Design &amp; Certification</h3>
-              <p>End-to-end approval programs managed for full regulatory compliance, the first time through.</p>
-              <div class="tags"><span>STC</span><span>RDA</span><span>PDA</span></div>
-            </div>
-          </div>
-          <div class="col-lg-3 col-md-6 reveal">
-            <div class="service-card">
-              <div class="ico"><i class="bi bi-motherboard"></i></div>
-              <h3>Avionics &amp; Electrical</h3>
-              <p>Complex avionics and electrical system design backed by the safety analyses regulators expect.</p>
-              <div class="tags"><span>SSA</span><span>EWIS</span><span>ELA</span></div>
-            </div>
-          </div>
-          <div class="col-lg-3 col-md-6 reveal">
-            <div class="service-card">
-              <div class="ico"><i class="bi bi-bounding-box-circles"></i></div>
-              <h3>Structural Integration</h3>
-              <p>Modifications spanning systems and structure, delivered as one cohesive certification package.</p>
-              <div class="tags"><span>Analysis</span><span>Substantiation</span></div>
-            </div>
-          </div>
-          <div class="col-lg-3 col-md-6 reveal">
-            <div class="service-card">
-              <div class="ico"><i class="bi bi-airplane"></i></div>
-              <h3>Flight Test Support</h3>
-              <p>Robust ground and flight test plans for fixed-wing and rotary-wing certification programs.</p>
-              <div class="tags"><span>Fixed-wing</span><span>Rotary-wing</span></div>
-            </div>
-          </div>
-        </div>
-      </div>
+      <div class="svc-head" data-k="svc"><div data-pane>
+        <h2>Certification, end to end</h2>
+        <p>Four focused service lines that carry an aircraft modification from concept to a signed approval.</p>
+      </div></div>
+      <article class="svc" data-k="s1"><div data-pane>
+        <h3>Design &amp; Certification</h3>
+        <p>End-to-end approval programs managed for full regulatory compliance, the first time through.</p>
+        <ul><li>STC</li><li>RDA</li><li>PDA</li></ul>
+      </div></article>
+      <article class="svc" data-k="s2"><div data-pane>
+        <h3>Avionics &amp; Electrical</h3>
+        <p>Complex avionics and electrical system design backed by the safety analyses regulators expect.</p>
+        <ul><li>SSA</li><li>EWIS</li><li>ELA</li></ul>
+      </div></article>
+      <article class="svc" data-k="s3"><div data-pane>
+        <h3>Structural Integration</h3>
+        <p>Modifications spanning systems and structure, delivered as one cohesive certification package.</p>
+        <ul><li>Analysis</li><li>Substantiation</li></ul>
+      </div></article>
+      <article class="svc" data-k="s4"><div data-pane>
+        <h3>Flight Test Support</h3>
+        <p>Robust ground and flight test plans for fixed-wing and rotary-wing certification programs.</p>
+        <ul><li>Fixed-wing</li><li>Rotary-wing</li></ul>
+      </div></article>
     </section>
 
-    <!-- ============ CAPABILITIES ============ -->
+    <div class="gap" data-k="wipe"></div>
+
     <section id="capabilities">
-      <div class="container">
-        <div class="section-title reveal">
-          <span class="kicker">Certification basis expertise</span>
-          <h2>Broad coverage, deep specialism</h2>
-          <p>Experience certifying modifications across every major airworthiness standard, authority and asset type.</p>
-        </div>
-        <div class="row g-5 justify-content-center">
-          <div class="col-md-4 cap-group reveal">
-            <h4>Certification Basis</h4>
-            <span class="cap-pill"><i class="bi bi-airplane-engines"></i>Part 23 &amp; 25</span>
-            <span class="cap-pill"><i class="bi bi-fan"></i>Part 27 &amp; 29</span>
-            <span class="cap-pill"><i class="bi bi-balloon"></i>Part 31</span>
-          </div>
-          <div class="col-md-4 cap-group reveal">
-            <h4>Authorities</h4>
-            <span class="cap-pill"><i class="bi bi-shield-check"></i>TCCA</span>
-            <span class="cap-pill"><i class="bi bi-shield-check"></i>FAA</span>
-            <span class="cap-pill"><i class="bi bi-shield-check"></i>EASA</span>
-          </div>
-          <div class="col-md-4 cap-group reveal">
-            <h4>Platforms</h4>
-            <span class="cap-pill"><i class="bi bi-airplane"></i>Transport Airplanes</span>
-            <span class="cap-pill"><i class="bi bi-fan"></i>Rotorcraft</span>
-            <span class="cap-pill"><i class="bi bi-airplane-engines"></i>Commuter &amp; GA</span>
-            <p class="cap-examples">Boeing 737 · DHC-8 · CRJ Series · Bell 429 · Airbus H160</p>
-          </div>
-        </div>
-      </div>
+      <div class="cap-head" data-k="cap"><div data-pane>
+        <h2>Broad coverage, deep specialism</h2>
+        <p>Experience certifying modifications across every major airworthiness standard, authority and asset type.</p>
+      </div></div>
+      <div class="cap-list" data-k="capEnd"><dl data-pane>
+        <div><dt>Certification basis</dt><dd>Part 23 &amp; 25</dd><dd>Part 27 &amp; 29</dd><dd>Part 31</dd></div>
+        <div><dt>Authorities</dt><dd>TCCA</dd><dd>FAA</dd><dd>EASA</dd></div>
+        <div><dt>Platforms</dt><dd>Transport Airplanes</dd><dd>Rotorcraft</dd><dd>Commuter &amp; GA</dd>
+          <dd class="ex">Boeing 737 · DHC-8 · CRJ Series · Bell 429 · Airbus H160</dd></div>
+      </dl></div>
     </section>
 
-    <!-- ============ CONTACT ============ -->
     <section id="contact">
-      <div class="container">
-        <div class="section-title reveal">
-          <span class="kicker">Start a conversation</span>
-          <h2>Have a modification in mind?</h2>
-          <p class="lead">Tell us about your program. We'll tell you what it takes to certify it — clearly, and from experience.</p>
-        </div>
-        <div class="contact-links reveal">
-          <a class="contact-chip" href="mailto:shaz@av-ionics.ca">
-            <i class="bi bi-envelope-fill"></i> shaz@av-ionics.ca
-          </a>
-          <a class="contact-chip" href="https://www.linkedin.com/in/shashank-sunil-53a3312a/" target="_blank" rel="noopener">
-            <i class="bi bi-linkedin"></i> Connect on LinkedIn
-          </a>
+      <div data-pane data-k="contact">
+        <h2>Have a modification in mind?</h2>
+        <p>Tell us about your program. We'll tell you what it takes to certify it — clearly, and from experience.</p>
+        <div class="acts">
+          <a class="btn gold" href="mailto:shaz@av-ionics.ca">shaz@av-ionics.ca</a>
+          <a class="btn line" href="https://www.linkedin.com/in/shashank-sunil-53a3312a/" target="_blank" rel="noopener">Connect on LinkedIn</a>
         </div>
       </div>
+      <footer>&copy; 2026 AV-ionics.ca · Aircraft certification &amp; engineering · <a href="mailto:shaz@av-ionics.ca">shaz@av-ionics.ca</a> · <a href="privacy.html">Privacy</a></footer>
     </section>
   </main>
 
-  <!-- ============ FOOTER ============ -->
-  <footer>
-    <div class="container">
-      <p class="mb-0">&copy; 2026 AV-ionics.ca · Aircraft certification &amp; engineering · <a href="mailto:shaz@av-ionics.ca">shaz@av-ionics.ca</a> · <a href="privacy.html">Privacy</a></p>
-    </div>
-  </footer>
-
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-  <script>
-    // Navbar shrink on scroll
-    const nav = document.getElementById('mainNav');
-    const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 30);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-
-    // Collapse mobile menu after a link tap
-    document.querySelectorAll('#navMenu a').forEach((a) =>
-      a.addEventListener('click', () => {
-        const open = document.querySelector('#navMenu.show');
-        if (open) bootstrap.Collapse.getOrCreateInstance(open).hide();
-      })
-    );
-
-    // Scroll reveal
-    const io = new IntersectionObserver(
-      (entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }),
-      { threshold: 0.15 }
-    );
-    document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
-  </script>
+  <script src="assets/app.js" defer onerror="document.documentElement.classList.remove('gl')"></script>
 </body>
 </html>

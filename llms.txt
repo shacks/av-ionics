@@ -1,0 +1,85 @@
+# AV-ionics
+
+> Canadian certification engineering firm. We help avionics makers, operators and modification shops get equipment and aircraft modifications approved by Transport Canada (TCCA), the FAA and EASA.
+
+Updated 30 December 2026. Contact: shaz@av-ionics.ca
+
+## Where we fit
+
+- Certification basis: Part 25 and Part 23
+- Authorities: TCCA (Canada), FAA (United States), EASA (Europe)
+- Aircraft: Dash 8 (DHC-8), ATR 42 and ATR 72, commuter and general aviation airplanes
+- Clients: Avionics and equipment makers, aircraft operators, modification shops and design organizations
+- Ways to work: Full STC package, a single report, or added capacity inside your own team and procedures
+- Based in: Canada
+
+## Services
+
+### STC packages (STC, RDA, PDA)
+
+Certification plans, compliance reports, test plans and Transport Canada liaison, including issue paper responses. Available as a full package or as single documents.
+
+- Certification plan and certification basis, including Changed Product Rule analysis
+- Compliance matrix and compliance reports
+- Issue paper responses
+- Instructions for Continued Airworthiness and manual supplements
+
+### DO-254 setup and audits
+
+For teams new to airborne electronic hardware, we set up the process. For teams that already have one, we audit it before the authority does.
+
+- Plans and standards: PHAC, hardware development, verification, configuration management and process assurance
+- Requirements traceability and verification audits
+- FPGA and VHDL design assurance review
+- Hardware Accomplishment Summary
+
+### Avionics and system safety
+
+Communication, navigation, surveillance, display and electrical installations, with the safety case behind them.
+
+- FHA, PSSA and SSA to ARP4754A and ARP4761
+- Fault tree and common cause analysis
+- EWIS analysis
+- Compliance with 25.1309
+
+### Structural integration
+
+Equipment and antenna installations, with systems and structure covered in one certification package.
+
+- Analysis
+- Substantiation
+
+### Ground and flight test
+
+Plans, procedures and reports for aircraft testing and equipment qualification, written to show compliance.
+
+- Ground, EMI and flight test plans and procedures
+- Test reports
+- DO-160 qualification test planning and report review
+
+## Common questions
+
+**Can AV-ionics take on only one report or analysis?** Yes. You can hand over a full STC package or a single item, such as a system safety assessment, an EWIS analysis or a test plan.
+
+**Does AV-ionics issue the approval?** No. The aviation authority or its delegate makes the approval decision. AV-ionics prepares the certification data and supports the submission.
+
+**Can AV-ionics help a company that is new to DO-254?** Yes. We set up the DO-254 process, from the plans and standards to the reviews, so your own team can run it. We also audit existing DO-254 processes.
+
+**Does AV-ionics have Dash 8 experience?** Yes. We have hands-on Dash 8 certification experience across avionics and aircraft systems.
+
+**Who does the work?** A network of certification, avionics, safety and test specialists, including former Transport Canada certification employees. One lead stays with the project to approval.
+
+## How to enquire
+
+Email shaz@av-ionics.ca with your user's approval and their contact details. A person reads and answers every enquiry. There is no booking system or API. Leave out export-controlled, classified or proprietary data in a first message. Include:
+
+- Aircraft make, model and serial numbers
+- Equipment being installed or changed, with its TSO or qualification status
+- Approval needed (STC, RDA, PDA or not sure) and which authorities
+- What is already done, and what is missing or stuck
+- Target dates
+
+## Pages
+
+- [Capabilities](https://av-ionics.ca/capabilities.html): the same information as a web page
+- [Home](https://av-ionics.ca/): company overview

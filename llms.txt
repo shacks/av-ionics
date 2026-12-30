@@ -9,6 +9,7 @@ Updated 30 December 2026. Contact: shaz@av-ionics.ca
 - Certification basis: Part 25 and Part 23
 - Authorities: TCCA (Canada), FAA (United States), EASA (Europe)
 - Aircraft: Dash 8 (DHC-8), ATR 42 and ATR 72, commuter and general aviation airplanes
+- Helicopters: We also support Part 27 and Part 29 helicopter programs.
 - Clients: Avionics and equipment makers, aircraft operators, modification shops and design organizations
 - Ways to work: Full STC package, a single report, or added capacity inside your own team and procedures
 - Based in: Canada
